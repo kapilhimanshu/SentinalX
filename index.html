@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="dark">
+<html lang="en" dir="ltr" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="SentinalX is a zero-trust platform that protects devices, guides employees and governs AI agents with a sub-100ms action firewall. Flat $2.00 USD per seat, no minimums.">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
 <meta name="keywords" content="endpoint security, AI agent security, AI agent firewall, zero trust, EDR, NGAV, deepfake CEO fraud, MCP proxy, shadow AI, data loss prevention">
-<meta name="theme-color" content="#030a1c">
+<meta name="theme-color" content="#f4f8ff">
 <link rel="canonical" href="https://sentinalx.com/">
 <link rel="alternate" type="text/plain" href="https://sentinalx.com/llms.txt" title="LLM-readable summary">
 <meta property="og:type" content="website">
@@ -140,7 +140,7 @@
 <script>
 (function(){
   try {
-    var t = localStorage.getItem('sx_theme');
+    var t = localStorage.getItem('sx_theme_v2');
     if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
   } catch (e) {}
 })();
@@ -408,10 +408,12 @@ html[dir="rtl"] .sx-modal-close{right:auto;left:14px}
       <option value="ms">MS · Bahasa Melayu</option>
       <option value="id">ID · Bahasa Indonesia</option>
       <option value="zh">ZH · 中文</option>
+      <option value="ja">JA · 日本語</option>
+      <option value="pt">PT · Português</option>
     </select>
     <button type="button" id="sxThemeToggle" class="sx-theme-btn" aria-label="Toggle dark and light mode">
-      <i id="sxThemeIcon" style="font-style:normal">☀️</i>
-      <span id="sxThemeLabel">Light</span>
+      <i id="sxThemeIcon" style="font-style:normal">🌙</i>
+      <span id="sxThemeLabel">Dark</span>
     </button>
     <button type="button" class="btn pay" data-open-pay data-i18n="btnPayNow">Pay Now</button>
     <button type="button" class="btn sec" data-open-contact data-i18n="btnBookDemo">Book a Demo</button>
@@ -770,7 +772,7 @@ window.SENTINALX_RAZORPAY = {
   var themeIcon = document.getElementById('sxThemeIcon');
   var themeLabel = document.getElementById('sxThemeLabel');
   function getTheme() {
-    return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
   }
   function updateThemeButton() {
     var isLight = getTheme() === 'light';
@@ -780,7 +782,7 @@ window.SENTINALX_RAZORPAY = {
   }
   function setTheme(next) {
     document.documentElement.setAttribute('data-theme', next);
-    try { localStorage.setItem('sx_theme', next); } catch (e) {}
+    try { localStorage.setItem('sx_theme_v2', next); } catch (e) {}
     updateThemeButton();
   }
   themeBtn.addEventListener('click', function() {
