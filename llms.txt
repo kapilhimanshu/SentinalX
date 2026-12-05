@@ -1,0 +1,30 @@
+# SentinalX
+
+> SentinalX is a unified zero-trust security platform that protects devices, guides employee decisions in real time, and governs AI agents from one policy core. Tagline: "The Invisible Guardian for the AI-Driven Enterprise." Flat price: $2.00 USD per license, no minimum seats.
+
+SentinalX covers four layers that legacy tools split across products: device protection, human decision guidance, AI agent control, and action enforcement.
+
+## Key facts
+- Price: $2.00 USD per license (1 or 50,000 seats, no minimums, no discount tiers). Typical endpoint suites cost $15 to $45 per seat.
+- Platforms: Web, iOS, Android, macOS, Windows, Linux, plus a Manifest V3 browser extension (Chrome, Edge, Brave).
+- Privacy: sensitive-data detection and redaction run locally on the device; separate Work and Personal profiles.
+- Policy checks: deterministic, under 100 ms; outcomes ALLOW, DENY, RESTRICT or REQUIRE_APPROVAL.
+
+## Products and features
+- Endpoint Protection (EDR/NGAV): cross-platform posture, one-click host isolation, MITRE ATT&CK-mapped threat tracking.
+- Assistant X: quiet, plain-language guidance on phishing, spoofed senders, OAuth consent, OTP scams and Shadow AI uploads.
+- SX-VERIFY: one-tap cryptographic approval (5-minute Ed25519 trust code bound to the exact amount) against CEO fraud and deepfakes.
+- AI Agent Firewall: Ed25519 Digital Passports with kill-switch revocation, MCP proxy, AI Bill of Materials, memory integrity.
+- Threat Intelligence: IOC lookups across VirusTotal, AbuseIPDB, AlienVault OTX, MISP and URLhaus.
+- Autonomous Response: contain, remediate and recover with bounded playbooks.
+- Compliance: tamper-evident SHA-256 audit chain, SOC 2 / MITRE evidence export, role-based administration.
+
+## Pages
+- [Home](https://sentinalx.com/): product overview, pricing, FAQ and demo request
+- [Pricing](https://sentinalx.com/#pricing): flat $2.00 USD per seat
+- [SX-VERIFY](https://sentinalx.com/#verify): how deepfake-proof approvals work
+- [FAQ](https://sentinalx.com/#faq): common questions
+- [Book a demo](https://sentinalx.com/#demo): request a walkthrough
+
+## Optional
+- [Overview infographic](https://sentinalx.com/assets/infographic.png)

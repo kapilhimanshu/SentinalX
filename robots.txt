@@ -1,0 +1,37 @@
+# SentinalX robots.txt
+# Search engines and AI answer engines are welcome.
+User-agent: *
+Allow: /
+
+# OpenAI
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: GPTBot
+Allow: /
+
+# Anthropic
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+
+# Perplexity, Google AI, Apple, Microsoft
+User-agent: PerplexityBot
+Allow: /
+User-agent: Perplexity-User
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+User-agent: Bingbot
+Allow: /
+
+# To opt out of AI model TRAINING only, change Allow to "Disallow: /" for:
+# GPTBot, ClaudeBot, Google-Extended, Applebot-Extended
+
+Sitemap: https://sentinalx.com/sitemap.xml
