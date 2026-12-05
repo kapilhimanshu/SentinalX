@@ -243,10 +243,17 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mute);font-si
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;align-items:center}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
-/* Visual Polish: High-Contrast Buttons, Crisp Logo Emblem & Structured Zero-Overlap Threat Stage */
+/* Visual Polish: High-Contrast Buttons, Crisp Logo Emblem, Zero-Overlap Threat Stage, How It Works & Razorpay Checkout */
 .btn{color:var(--text)}
 .btn.sec{color:#e8f1ff!important;background:rgba(34,211,255,.08);border:1px solid rgba(34,211,255,.55)}
 .btn.sec:hover{background:rgba(34,211,255,.2);color:#ffffff!important;box-shadow:0 0 24px rgba(34,211,255,.3)}
+.btn.pay{background:linear-gradient(90deg,#0066ff,#22d3ff);color:#ffffff!important;border:1px solid #22d3ff;box-shadow:0 0 28px rgba(34,211,255,.45)}
+.btn.pay:hover{box-shadow:0 0 42px rgba(34,211,255,.85);transform:translateY(-1px)}
+.nav-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.nav-actions .btn{padding:10px 18px;font-size:14.5px;white-space:nowrap}
+nav ul{gap:20px;font-size:15px}
+@media(max-width:960px){nav ul{display:none}}
+@media(max-width:520px){.nav-actions .btn.sec{display:none}}
 .brand{gap:11px;letter-spacing:-.01em}
 .brand-mark{width:42px;height:42px;border-radius:11px;background:radial-gradient(circle at 50% 45%,#ffffff 0%,#e2f3ff 100%);padding:3px;box-shadow:0 0 18px rgba(34,211,255,.5);border:1px solid rgba(34,211,255,.7);object-fit:contain;flex-shrink:0}
 .brand-word{display:inline-flex;align-items:baseline;gap:0}
@@ -258,31 +265,61 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;
 .threat-card{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:10px;border:1px solid rgba(255,77,94,.48);background:linear-gradient(135deg,rgba(255,77,94,.14),rgba(10,26,61,.88));font-size:12px;white-space:nowrap;color:#ffd2d7;box-shadow:0 4px 16px rgba(0,0,0,.3)}
 .threat-card b{font-size:9.5px;font-family:var(--head);letter-spacing:.05em;color:#22d3ff;background:rgba(34,211,255,.14);border:1px solid rgba(34,211,255,.4);padding:2px 6px;border-radius:999px;flex-shrink:0}
 @media(max-width:560px){.threat-grid{grid-template-columns:1fr}.threat-card{white-space:normal}}
-.overview-emblem{width:120px;height:120px;margin:0 auto 16px;border-radius:24px;padding:12px;background:radial-gradient(circle,#ffffff 0%,#e5f4ff 100%);border:1.5px solid rgba(34,211,255,.7);box-shadow:0 0 36px rgba(34,211,255,.4);display:grid;place-items:center}
-.overview-emblem img{width:100%;height:100%;object-fit:contain}
 
-/* Contact Popup Modal */
-.sx-modal-backdrop{position:fixed;inset:0;z-index:100;background:rgba(3,8,22,.82);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px}
+/* How It Works Section */
+.how-section{background:linear-gradient(180deg,rgba(10,26,61,.35),rgba(3,10,28,0) 85%)}
+.how-head{text-align:center;max-width:720px;margin:0 auto 42px}
+.how-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;border:1px solid rgba(34,211,255,.45);background:rgba(34,211,255,.1);color:var(--cyan);font:700 12px var(--head);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}
+.how-step{position:relative;padding:26px 22px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(12,30,74,.9),rgba(5,15,38,.92));display:flex;flex-direction:column;gap:10px;transition:.25s}
+.how-step:hover{border-color:var(--cyan);box-shadow:0 0 32px rgba(34,211,255,.2);transform:translateY(-3px)}
+.how-num{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font:800 16px var(--head);font-style:italic;color:#021024;background:linear-gradient(135deg,#14b8ff,#22d3ff);box-shadow:0 0 20px rgba(34,211,255,.45);margin-bottom:4px}
+.how-step h3{font-size:20px;color:#fff;margin:0}
+.how-step p{color:var(--mute);font-size:15px;line-height:1.55}
+.how-cta{margin-top:34px;padding:26px 28px;border-radius:18px;border:1px solid rgba(34,211,255,.5);background:linear-gradient(135deg,rgba(0,102,255,.16),rgba(34,211,255,.12));display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;box-shadow:0 0 40px rgba(34,211,255,.16)}
+.how-cta-copy strong{display:block;font:800 21px var(--head);font-style:italic;color:#fff;margin-bottom:4px}
+.how-cta-copy span{color:#b9d0f2;font-size:15px}
+.how-cta-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.rzp-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid rgba(34,211,255,.35);background:rgba(5,15,38,.75);color:#9fd8ff;font-size:12.5px;font-weight:600}
+@media(max-width:960px){.how-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.how-grid{grid-template-columns:1fr}.how-cta{flex-direction:column;align-items:flex-start}}
+
+/* Modals (Contact & Razorpay Checkout) */
+.sx-modal-backdrop{position:fixed;inset:0;z-index:100;background:rgba(3,8,22,.84);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
 .sx-modal-backdrop.open{display:flex}
-.sx-modal{width:100%;max-width:440px;background:linear-gradient(160deg,#0c1e4a,#040c21);border:1px solid var(--cyan);border-radius:18px;padding:28px;box-shadow:0 0 60px rgba(34,211,255,.32);position:relative;animation:sxPop .18s ease-out}
+.sx-modal{width:100%;max-width:460px;background:linear-gradient(160deg,#0c1e4a,#040c21);border:1px solid var(--cyan);border-radius:18px;padding:28px;box-shadow:0 0 60px rgba(34,211,255,.32);position:relative;animation:sxPop .18s ease-out;margin:auto}
 @keyframes sxPop{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
 .sx-modal-close{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font-size:18px;cursor:pointer;display:grid;place-items:center}
 .sx-modal-close:hover{border-color:var(--cyan);color:var(--cyan)}
 .sx-modal h3{font-size:24px;margin-bottom:6px;color:#fff}
-.sx-modal .sub{color:var(--mute);font-size:14.5px;margin-bottom:20px}
+.sx-modal .sub{color:var(--mute);font-size:14.5px;margin-bottom:18px}
 .sx-contact-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:rgba(5,15,38,.9);margin-bottom:11px}
 .sx-contact-row small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
 .sx-contact-row strong{font-size:16px;color:#fff;font-weight:600}
-.sx-contact-row a{color:var(--cyan);font-size:13px;font-weight:700;padding:6px 12px;border-radius:8px;border:1px solid rgba(34,211,255,.4);background:rgba(34,211,255,.1);white-space:nowrap}
-.sx-contact-row a:hover{background:rgba(34,211,255,.22)}
+.sx-pay-box{padding:16px;border-radius:14px;border:1px solid rgba(34,211,255,.4);background:rgba(5,15,38,.85);margin-bottom:16px}
+.sx-qty-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.sx-qty-ctrl{display:flex;align-items:center;gap:8px}
+.sx-qty-btn{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:#0c1e4a;color:#fff;font-size:18px;font-weight:700;cursor:pointer;display:grid;place-items:center}
+.sx-qty-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.sx-qty-input{width:84px;text-align:center;font-weight:700;font-size:16px;padding:6px 8px;border-radius:8px;border:1px solid var(--cyan);background:#030a1c;color:#fff}
+.sx-presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.sx-preset{padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#c4d6f5;font-size:12px;font-weight:600;cursor:pointer}
+.sx-preset:hover,.sx-preset.active{border-color:var(--cyan);background:rgba(34,211,255,.16);color:#fff}
+.sx-total-line{display:flex;align-items:baseline;justify-content:space-between;padding-top:12px;border-top:1px solid var(--line)}
+.sx-total-line strong{font:800 26px var(--head);font-style:italic;color:var(--cyan)}
+.sx-pay-fields{display:grid;gap:10px;margin-bottom:16px}
+.sx-pay-fields input{width:100%;padding:10px 12px;font-size:14.5px}
+.sx-pay-note{font-size:12.5px;color:var(--mute);margin-top:10px;text-align:center}
+.sx-pay-status{display:none;padding:14px;border-radius:12px;border:1px solid rgba(34,211,255,.5);background:rgba(34,211,255,.1);color:#e8f1ff;font-size:14px;line-height:1.5;margin-top:12px}
+.sx-pay-status.show{display:block}
 </style>
 </head>
 <body>
 <a href="#main" style="position:absolute;left:-999px" onfocus="this.style.left='8px'" onblur="this.style.left='-999px'">Skip to content</a>
 <nav><div class="wrap">
   <a href="#top" class="brand"><img src="assets/logo-official.png" alt="SentinalX logo" class="brand-mark"><span class="brand-word">Sentinal<b>X</b></span></a>
-  <ul><li><a href="#platform">Platform</a></li><li><a href="#why">Why SentinalX</a></li><li><a href="#verify">SX-VERIFY</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#demo" data-open-contact>Contact Us</a></li></ul>
-  <button type="button" class="btn pri" data-open-contact>Book a Demo</button>
+  <ul><li><a href="#platform">Platform</a></li><li><a href="#how-it-works">How It Works</a></li><li><a href="#verify">SX-VERIFY</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#demo" data-open-contact>Contact Us</a></li></ul>
+  <div class="nav-actions"><button type="button" class="btn pay" data-open-pay>Pay Now</button><button type="button" class="btn sec" data-open-contact>Book a Demo</button></div>
 </div></nav>
 
 <main id="main">
@@ -290,7 +327,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;
   <div>
     <h1><span class="grad">Unified Endpoint, Human &amp; AI Action Security</span></h1>
     <p>Protect devices, guide employee decisions, govern AI agents and enforce every critical action from one quiet zero-trust platform.</p>
-    <div class="cta"><button type="button" class="btn pri" data-open-contact>Book a Demo</button><button type="button" class="btn sec" data-open-contact>Contact Us</button></div>
+    <div class="cta"><button type="button" class="btn pay" data-open-pay>Pay Now</button><button type="button" class="btn pri" data-open-contact>Book a Demo</button><button type="button" class="btn sec" data-open-contact>Contact Us</button></div>
     <div class="tag"><b>Invisible Guardian</b><span>Silent Protection. Visible Confidence.</span></div>
   </div>
   <div class="hero-visual">
@@ -363,11 +400,44 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;
   <div class="shot"><img src="assets/infographic.png" alt="SentinalX platform overview infographic" loading="lazy"></div>
 </div></section>
 
-<section id="overview"><div class="wrap" style="text-align:center">
-  <div class="overview-emblem"><img src="assets/logo-official.png" alt="SentinalX logo"></div>
-  <h2><span class="grad">SentinalX at a glance</span></h2>
-  <p class="lead" style="margin:0 auto 30px">From malware to OAuth abuse to AI agent actions, one platform protects the full chain.</p>
-  <a class="shot" href="assets/infographic.png" target="_blank" rel="noopener" style="display:block;max-width:640px;margin:0 auto" aria-label="Open full-size infographic"><img src="assets/infographic.png" alt="SentinalX one-page overview: why SentinalX, platforms, core capabilities" loading="lazy"></a>
+<section id="how-it-works" class="how-section"><div class="wrap">
+  <div class="how-head">
+    <div class="how-badge">Simple 4-Step Onboarding</div>
+    <h2><span class="grad">How It Works</span></h2>
+    <p class="lead" style="margin:0 auto">Activate SentinalX for your organization in minutes—transparent per-license checkout via Razorpay with white-glove deployment inside 24 hours.</p>
+  </div>
+  <div class="how-grid">
+    <div class="how-step">
+      <div class="how-num">01</div>
+      <h3>Click Pay Now</h3>
+      <p>Start anytime by clicking the <strong>Pay Now</strong> button in the top bar or right below in this section.</p>
+    </div>
+    <div class="how-step">
+      <div class="how-num">02</div>
+      <h3>Select Licenses</h3>
+      <p>Choose the exact number of licenses you need at a flat <strong>$2.00 USD per license</strong>—no seat minimums or lock-in.</p>
+    </div>
+    <div class="how-step">
+      <div class="how-num">03</div>
+      <h3>Pay via Razorpay</h3>
+      <p>Complete your order securely through the <strong>Razorpay</strong> payment gateway using card, UPI, or net banking.</p>
+    </div>
+    <div class="how-step">
+      <div class="how-num">04</div>
+      <h3>Deployed in 24 Hours</h3>
+      <p>Our engineering team will connect with you <strong>within 24 hours</strong> to complete your full SentinalX deployment.</p>
+    </div>
+  </div>
+  <div class="how-cta">
+    <div class="how-cta-copy">
+      <strong>Ready to secure your team at $2.00 USD / license?</strong>
+      <span>Instant checkout through Razorpay • Dedicated onboarding team connects within 24 hours.</span>
+    </div>
+    <div class="how-cta-actions">
+      <span class="rzp-pill">Secured by Razorpay</span>
+      <button type="button" class="btn pay" data-open-pay>Pay Now →</button>
+    </div>
+  </div>
 </div></section>
 
 <section><div class="wrap">
@@ -387,7 +457,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;
   <p style="color:var(--mute)">Simple flat pricing</p>
   <div class="big">$2.00 <small>USD / seat</small></div>
   <ul><li>Complete platform</li><li>Web, iOS, Android &amp; browser extension</li><li>No minimum seats</li><li>Pay securely via Razorpay</li></ul>
-  <button type="button" class="btn pri" data-open-contact>Book a Demo / Contact Us</button>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><button type="button" class="btn pay" data-open-pay>Pay Now via Razorpay</button><button type="button" class="btn sec" data-open-contact>Contact Us</button></div>
 </div></div></section>
 
 <section id="faq"><div class="wrap"><h2>Frequently asked questions</h2><div class="faq">
@@ -420,7 +490,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;
   <span style="display:flex;gap:18px;align-items:center"><a href="#contact" data-open-contact style="color:#22d3ff;font-weight:600">Contact Us</a><a href="privacy.html" style="text-decoration:underline">Privacy Policy</a><span>© <script>document.write(new Date().getFullYear())</script> SentinalX</span></span>
 </div></footer>
 
-<!-- Direct Contact Popup Modal -->
+<!-- Direct Contact Popup Modal (Read-only details, no Call/Email buttons) -->
 <div id="sxContactModal" class="sx-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sxModalTitle">
   <div class="sx-modal">
     <button type="button" class="sx-modal-close" id="sxModalClose" aria-label="Close popup">×</button>
@@ -429,30 +499,87 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;
       <span class="brand-word" style="font:800 20px var(--head);font-style:italic">Sentinal<b style="color:var(--cyan)">X</b></span>
     </div>
     <h3 id="sxModalTitle">Connect With SentinalX</h3>
-    <p class="sub">Speak directly with our founder for demos, onboarding, or enterprise licensing ($2.00 USD / seat).</p>
+    <p class="sub">Reach out directly for demos, onboarding, or enterprise licensing ($2.00 USD / license).</p>
     <div class="sx-contact-row">
       <div><small>Name</small><strong>Himanshu Kapil</strong></div>
     </div>
     <div class="sx-contact-row">
       <div><small>Mobile</small><strong>9999191618</strong></div>
-      <a href="tel:+919999191618">Call Now</a>
     </div>
     <div class="sx-contact-row">
       <div><small>Email</small><strong>connect@xubru.com</strong></div>
-      <a href="mailto:connect@xubru.com?subject=SentinalX%20Demo%20%26%20Inquiry">Email Now</a>
     </div>
   </div>
 </div>
+
+<!-- Razorpay License Checkout Modal -->
+<div id="sxPayModal" class="sx-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sxPayTitle">
+  <div class="sx-modal">
+    <button type="button" class="sx-modal-close" id="sxPayClose" aria-label="Close payment window">×</button>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+      <img src="assets/logo-official.png" alt="SentinalX" class="brand-mark" style="width:38px;height:38px">
+      <span class="brand-word" style="font:800 20px var(--head);font-style:italic">Sentinal<b style="color:var(--cyan)">X</b></span>
+    </div>
+    <h3 id="sxPayTitle">Purchase SentinalX Licenses</h3>
+    <p class="sub">Select your license count and complete payment via Razorpay. Our team will connect within 24 hours for deployment.</p>
+    <form id="sxPayForm" style="padding:0;border:0;background:transparent;gap:0">
+      <div class="sx-pay-box">
+        <div class="sx-qty-row">
+          <div>
+            <strong style="display:block;color:#fff;font-size:15px">Number of Licenses</strong>
+            <span style="color:var(--mute);font-size:13px">$2.00 USD flat per license</span>
+          </div>
+          <div class="sx-qty-ctrl">
+            <button type="button" class="sx-qty-btn" id="sxQtyMinus" aria-label="Decrease licenses">−</button>
+            <input type="number" id="sxQtyInput" class="sx-qty-input" value="10" min="1" max="50000" required>
+            <button type="button" class="sx-qty-btn" id="sxQtyPlus" aria-label="Increase licenses">+</button>
+          </div>
+        </div>
+        <div class="sx-presets" aria-label="Quick license counts">
+          <button type="button" class="sx-preset" data-qty="1">1 seat</button>
+          <button type="button" class="sx-preset active" data-qty="10">10 seats</button>
+          <button type="button" class="sx-preset" data-qty="25">25 seats</button>
+          <button type="button" class="sx-preset" data-qty="50">50 seats</button>
+          <button type="button" class="sx-preset" data-qty="100">100 seats</button>
+        </div>
+        <div class="sx-total-line">
+          <span style="color:#c4d6f5;font-size:14.5px">Total Payable</span>
+          <strong id="sxTotalAmount">$20.00 USD</strong>
+        </div>
+      </div>
+      <div class="sx-pay-fields">
+        <input type="text" id="sxBuyerName" placeholder="Full Name" required autocomplete="name">
+        <input type="email" id="sxBuyerEmail" placeholder="Work Email" required autocomplete="email">
+        <input type="tel" id="sxBuyerPhone" placeholder="Mobile Number (for 24-hr deployment call)" required autocomplete="tel">
+        <input type="text" id="sxBuyerCompany" placeholder="Company Name (optional)" autocomplete="organization">
+      </div>
+      <button type="submit" class="btn pay" style="width:100%;text-align:center">Proceed to Razorpay Payment</button>
+      <div id="sxPayStatus" class="sx-pay-status" role="status"></div>
+      <p class="sx-pay-note">Secured by Razorpay Payment Gateway • Deployment initiated within 24 hours.</p>
+    </form>
+  </div>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js" async></script>
 <script>
+// Configure your live Razorpay Payment Page URL OR Razorpay Key ID below:
+window.SENTINALX_RAZORPAY = {
+  paymentPageUrl: '', // e.g. 'https://rzp.io/l/sentinalx-licenses' or 'https://pages.razorpay.com/pl_XXXXXXXX/view'
+  keyId: '',          // e.g. 'rzp_live_XXXXXXXXXXXXXX' (used with Razorpay Standard Checkout SDK)
+  currency: 'USD',
+  pricePerLicense: 2.00
+};
+
 (function() {
-  var modal = document.getElementById('sxContactModal');
-  var closeBtn = document.getElementById('sxModalClose');
+  // 1. Contact Modal
+  var contactModal = document.getElementById('sxContactModal');
+  var contactClose = document.getElementById('sxModalClose');
   function openContactModal(e) {
     if (e) e.preventDefault();
-    modal.classList.add('open');
+    contactModal.classList.add('open');
   }
   function closeContactModal() {
-    modal.classList.remove('open');
+    contactModal.classList.remove('open');
   }
   document.querySelectorAll('[data-open-contact]').forEach(function(el) {
     el.addEventListener('click', openContactModal);
@@ -464,12 +591,119 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;
       openContactModal();
     });
   }
-  closeBtn.addEventListener('click', closeContactModal);
-  modal.addEventListener('click', function(e) {
-    if (e.target === modal) closeContactModal();
+  contactClose.addEventListener('click', closeContactModal);
+  contactModal.addEventListener('click', function(e) {
+    if (e.target === contactModal) closeContactModal();
   });
+
+  // 2. Razorpay Pay Now Modal
+  var payModal = document.getElementById('sxPayModal');
+  var payClose = document.getElementById('sxPayClose');
+  var qtyInput = document.getElementById('sxQtyInput');
+  var totalEl = document.getElementById('sxTotalAmount');
+  var payForm = document.getElementById('sxPayForm');
+  var payStatus = document.getElementById('sxPayStatus');
+  var presets = document.querySelectorAll('.sx-preset');
+
+  function getQty() {
+    var val = parseInt(qtyInput.value, 10);
+    return isNaN(val) || val < 1 ? 1 : Math.min(val, 50000);
+  }
+  function updateTotal() {
+    var qty = getQty();
+    qtyInput.value = qty;
+    var cfg = window.SENTINALX_RAZORPAY || { pricePerLicense: 2.00, currency: 'USD' };
+    var total = (qty * cfg.pricePerLicense).toFixed(2);
+    totalEl.textContent = '$' + total + ' ' + cfg.currency;
+    presets.forEach(function(btn) {
+      btn.classList.toggle('active', parseInt(btn.getAttribute('data-qty'), 10) === qty);
+    });
+  }
+  function openPayModal(e) {
+    if (e) e.preventDefault();
+    payStatus.classList.remove('show');
+    payStatus.textContent = '';
+    updateTotal();
+    payModal.classList.add('open');
+  }
+  function closePayModal() {
+    payModal.classList.remove('open');
+  }
+
+  document.querySelectorAll('[data-open-pay]').forEach(function(el) {
+    el.addEventListener('click', openPayModal);
+  });
+  document.getElementById('sxQtyMinus').addEventListener('click', function() {
+    qtyInput.value = Math.max(1, getQty() - 1);
+    updateTotal();
+  });
+  document.getElementById('sxQtyPlus').addEventListener('click', function() {
+    qtyInput.value = Math.min(50000, getQty() + 1);
+    updateTotal();
+  });
+  qtyInput.addEventListener('input', updateTotal);
+  presets.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      qtyInput.value = btn.getAttribute('data-qty');
+      updateTotal();
+    });
+  });
+
+  payForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    var cfg = window.SENTINALX_RAZORPAY || {};
+    var qty = getQty();
+    var amountMajor = (qty * (cfg.pricePerLicense || 2.00)).toFixed(2);
+    var amountSubunits = Math.round(qty * (cfg.pricePerLicense || 2.00) * 100);
+    var name = document.getElementById('sxBuyerName').value.trim();
+    var email = document.getElementById('sxBuyerEmail').value.trim();
+    var phone = document.getElementById('sxBuyerPhone').value.trim();
+    var company = document.getElementById('sxBuyerCompany').value.trim();
+
+    if (cfg.paymentPageUrl) {
+      var sep = cfg.paymentPageUrl.indexOf('?') === -1 ? '?' : '&';
+      var targetUrl = cfg.paymentPageUrl + sep + 'licenses=' + encodeURIComponent(qty) + '&email=' + encodeURIComponent(email) + '&phone=' + encodeURIComponent(phone);
+      window.open(targetUrl, '_blank', 'noopener');
+      payStatus.innerHTML = '<strong>Razorpay portal opened</strong> for <strong>' + qty + ' license(s) ($' + amountMajor + ' USD)</strong>. Once payment is complete, our team will connect with you within 24 hours for deployment.';
+      payStatus.classList.add('show');
+      return;
+    }
+
+    if (cfg.keyId && typeof window.Razorpay === 'function') {
+      var rzp = new window.Razorpay({
+        key: cfg.keyId,
+        amount: amountSubunits,
+        currency: cfg.currency || 'USD',
+        name: 'SentinalX',
+        description: qty + ' SentinalX License(s) ($2.00 USD / license)',
+        image: 'https://sentinalx.com/assets/logo-official.png',
+        prefill: { name: name, email: email, contact: phone },
+        notes: { licenses: String(qty), company: company || 'N/A' },
+        theme: { color: '#0066FF' },
+        handler: function(response) {
+          payStatus.innerHTML = '<strong>Payment Confirmed!</strong> Razorpay Reference: <code>' + response.razorpay_payment_id + '</code>. Our team will connect with you within <strong>24 hours</strong> to complete your SentinalX deployment.';
+          payStatus.classList.add('show');
+        }
+      });
+      rzp.open();
+      return;
+    }
+
+    // Fallback when Razorpay merchant key / Payment Page URL is awaiting activation
+    payStatus.innerHTML = '<strong>Order Ready:</strong> ' + qty + ' SentinalX license(s) — <strong>$' + amountMajor + ' USD</strong>.<br>Live Razorpay merchant gateway activation is being finalized. To complete your order right now, reach <strong>Himanshu Kapil</strong> at <strong>9999191618</strong> or <strong>connect@xubru.com</strong> — our team connects within 24 hours for deployment.';
+    payStatus.classList.add('show');
+  });
+
+  payClose.addEventListener('click', closePayModal);
+  payModal.addEventListener('click', function(e) {
+    if (e.target === payModal) closePayModal();
+  });
+
   document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') closeContactModal();
+    if (e.key === 'Escape') {
+      closeContactModal();
+      closePayModal();
+    }
   });
 })();
 </script>
