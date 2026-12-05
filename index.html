@@ -256,11 +256,16 @@ nav ul{gap:20px;font-size:15px}
 @media(max-width:520px){.nav-actions .btn.sec{display:none}}
 .brand{gap:11px;letter-spacing:-.01em}
 .brand-mark{width:42px;height:42px;border-radius:11px;background:radial-gradient(circle at 50% 45%,#ffffff 0%,#e2f3ff 100%);padding:3px;box-shadow:0 0 18px rgba(34,211,255,.5);border:1px solid rgba(34,211,255,.7);object-fit:contain;flex-shrink:0}
+.brand-mark-wrap{display:block;position:relative;width:42px;height:42px;border-radius:11px;background:radial-gradient(circle at 50% 45%,#ffffff 0%,#e2f3ff 100%);padding:3px;box-shadow:0 0 18px rgba(34,211,255,.5);border:1px solid rgba(34,211,255,.7);flex-shrink:0;overflow:hidden}
+.brand-mark-stage{display:block;position:relative;width:100%;height:100%}
+.brand-mark-stage img,.brand-mark-stage svg{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain}
 .brand-word{display:inline-flex;align-items:baseline;gap:0}
 .hero-visual{display:flex;flex-direction:column;align-items:center;gap:22px}
 .emblem-frame{position:relative;width:min(340px,86vw);aspect-ratio:1;border-radius:32px;padding:24px;display:grid;place-items:center;background:radial-gradient(circle at 50% 46%,#ffffff 0%,#eef7ff 66%,#d5ecff 100%);border:2px solid rgba(34,211,255,.78);box-shadow:0 0 0 8px rgba(34,211,255,.09),0 0 65px rgba(34,211,255,.38),0 24px 54px rgba(0,0,0,.55)}
 .emblem-frame:before{content:"";position:absolute;inset:-14px;border-radius:42px;border:1px dashed rgba(34,211,255,.35);pointer-events:none;animation:pulse 4.5s ease-in-out infinite}
-.emblem-frame img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 8px 18px rgba(10,26,61,.25))}
+.emblem-stage{position:relative;width:100%;height:100%}
+.emblem-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 8px 18px rgba(10,26,61,.25))}
+.shield-sparkle-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .threat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:520px}
 .threat-card{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:10px;border:1px solid rgba(255,77,94,.48);background:linear-gradient(135deg,rgba(255,77,94,.14),rgba(10,26,61,.88));font-size:12px;white-space:nowrap;color:#ffd2d7;box-shadow:0 4px 16px rgba(0,0,0,.3)}
 .threat-card b{font-size:9.5px;font-family:var(--head);letter-spacing:.05em;color:#22d3ff;background:rgba(34,211,255,.14);border:1px solid rgba(34,211,255,.4);padding:2px 6px;border-radius:999px;flex-shrink:0}
@@ -317,7 +322,7 @@ nav ul{gap:20px;font-size:15px}
 <body>
 <a href="#main" style="position:absolute;left:-999px" onfocus="this.style.left='8px'" onblur="this.style.left='-999px'">Skip to content</a>
 <nav><div class="wrap">
-  <a href="#top" class="brand"><img src="assets/logo-official.png" alt="SentinalX logo" class="brand-mark"><span class="brand-word">Sentinal<b>X</b></span></a>
+  <a href="#top" class="brand"><span class="brand-mark-wrap"><span class="brand-mark-stage"><img src="assets/logo-official.png" alt="SentinalX logo"><svg viewBox="0 0 1024 1024" aria-hidden="true"><defs><path id="sxNavShield" d="M 504 134 L 744 259 C 743 445, 718 558, 501 698 C 286 558, 261 445, 262 259 Z"/></defs><use href="#sxNavShield" fill="none" stroke="#0066ff" stroke-width="58" stroke-linecap="round" pathLength="100" stroke-dasharray="26 74" opacity="0.7"><animate attributeName="stroke-dashoffset" from="26" to="-74" dur="3.2s" repeatCount="indefinite"/></use><use href="#sxNavShield" fill="none" stroke="#00f0ff" stroke-width="30" stroke-linecap="round" pathLength="100" stroke-dasharray="20 80"><animate attributeName="stroke-dashoffset" from="20" to="-80" dur="3.2s" repeatCount="indefinite"/></use><circle r="44" fill="#ffffff"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#sxNavShield"/></animateMotion></circle></svg></span></span><span class="brand-word">Sentinal<b>X</b></span></a>
   <ul><li><a href="#platform">Platform</a></li><li><a href="#how-it-works">How It Works</a></li><li><a href="#verify">SX-VERIFY</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#demo" data-open-contact>Contact Us</a></li></ul>
   <div class="nav-actions"><button type="button" class="btn pay" data-open-pay>Pay Now</button><button type="button" class="btn sec" data-open-contact>Book a Demo</button></div>
 </div></nav>
@@ -332,7 +337,73 @@ nav ul{gap:20px;font-size:15px}
   </div>
   <div class="hero-visual">
     <div class="emblem-frame">
-      <img src="assets/logo-official.png" alt="SentinalX official shield logo" width="320" height="320">
+      <div class="emblem-stage">
+        <img src="assets/logo-official.png" alt="SentinalX official shield logo" width="320" height="320">
+        <svg class="shield-sparkle-svg" viewBox="0 0 1024 1024" aria-hidden="true">
+          <defs>
+            <path id="sxShieldTrack" d="M 504 134 L 744 259 C 743 445, 718 558, 501 698 C 286 558, 261 445, 262 259 Z"/>
+            <filter id="sxBlueGlow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="16" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter id="sxCyanGlow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="8" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <radialGradient id="sxStarHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+              <stop offset="32%" stop-color="#00f0ff" stop-opacity="0.95"/>
+              <stop offset="68%" stop-color="#0066ff" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#0066ff" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <!-- Clockwise electric-blue aura comet -->
+          <use href="#sxShieldTrack" fill="none" stroke="#0066ff" stroke-width="32" stroke-linecap="round" filter="url(#sxBlueGlow)" opacity="0.72" pathLength="100" stroke-dasharray="24 76">
+            <animate attributeName="stroke-dashoffset" from="24" to="-76" dur="3.2s" repeatCount="indefinite"/>
+          </use>
+          <!-- Clockwise neon-cyan mid comet -->
+          <use href="#sxShieldTrack" fill="none" stroke="#00f0ff" stroke-width="16" stroke-linecap="round" filter="url(#sxCyanGlow)" opacity="0.95" pathLength="100" stroke-dasharray="17 83">
+            <animate attributeName="stroke-dashoffset" from="17" to="-83" dur="3.2s" repeatCount="indefinite"/>
+          </use>
+          <!-- Clockwise dazzling white core beam -->
+          <use href="#sxShieldTrack" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" pathLength="100" stroke-dasharray="9 91">
+            <animate attributeName="stroke-dashoffset" from="9" to="-91" dur="3.2s" repeatCount="indefinite"/>
+          </use>
+          <!-- Trailing twinkling micro-sparkles -->
+          <g opacity="0.9">
+            <path d="M 0 -18 L 3.5 -3.5 L 18 0 L 3.5 3.5 L 0 18 L -3.5 3.5 L -18 0 L -3.5 -3.5 Z" fill="#ffffff" filter="url(#sxCyanGlow)">
+              <animate attributeName="opacity" values="0.25;1;0.25" dur="0.48s" repeatCount="indefinite"/>
+            </path>
+            <animateMotion dur="3.2s" begin="-0.14s" repeatCount="indefinite"><mpath href="#sxShieldTrack"/></animateMotion>
+          </g>
+          <g opacity="0.8">
+            <circle r="8" fill="#00f0ff" filter="url(#sxCyanGlow)">
+              <animate attributeName="r" values="4;10;4" dur="0.56s" repeatCount="indefinite"/>
+            </circle>
+            <animateMotion dur="3.2s" begin="-0.28s" repeatCount="indefinite"><mpath href="#sxShieldTrack"/></animateMotion>
+          </g>
+          <g opacity="0.65">
+            <path d="M 0 -12 L 2.5 -2.5 L 12 0 L 2.5 2.5 L 0 12 L -2.5 2.5 L -12 0 L -2.5 -2.5 Z" fill="#00f0ff">
+              <animate attributeName="opacity" values="0.15;0.95;0.15" dur="0.42s" repeatCount="indefinite"/>
+            </path>
+            <animateMotion dur="3.2s" begin="-0.42s" repeatCount="indefinite"><mpath href="#sxShieldTrack"/></animateMotion>
+          </g>
+          <!-- Leading 4-point sparkling star flare (travels clockwise along shield border) -->
+          <g>
+            <circle r="66" fill="url(#sxStarHalo)">
+              <animate attributeName="r" values="54;72;54" dur="0.7s" repeatCount="indefinite"/>
+            </circle>
+            <g>
+              <path d="M 0 -58 L 9 -9 L 58 0 L 9 9 L 0 58 L -9 9 L -58 0 L -9 -9 Z" fill="#ffffff" filter="url(#sxCyanGlow)"/>
+              <path d="M 0 -34 L 5 -5 L 34 0 L 5 5 L 0 34 L -5 5 L -34 0 L -5 -5 Z" fill="#00f0ff" transform="rotate(45)">
+                <animate attributeName="opacity" values="0.45;1;0.45" dur="0.5s" repeatCount="indefinite"/>
+              </path>
+              <animateTransform attributeName="transform" type="rotate" from="0" to="180" dur="1.8s" repeatCount="indefinite"/>
+            </g>
+            <animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#sxShieldTrack"/></animateMotion>
+          </g>
+        </svg>
+      </div>
     </div>
     <div class="threat-grid" aria-label="Real-time threats intercepted by SentinalX">
       <div class="threat-card"><span>⚠ Spoofed CEO request</span><b>BLOCKED</b></div>
