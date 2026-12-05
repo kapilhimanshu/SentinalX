@@ -242,14 +242,29 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--cyan);border-col
 footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mute);font-size:15px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;align-items:center}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* Contact Popup Modal */
+.sx-modal-backdrop{position:fixed;inset:0;z-index:100;background:rgba(3,8,22,.82);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px}
+.sx-modal-backdrop.open{display:flex}
+.sx-modal{width:100%;max-width:440px;background:linear-gradient(160deg,#0c1e4a,#040c21);border:1px solid var(--cyan);border-radius:18px;padding:28px;box-shadow:0 0 60px rgba(34,211,255,.32);position:relative;animation:sxPop .18s ease-out}
+@keyframes sxPop{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+.sx-modal-close{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font-size:18px;cursor:pointer;display:grid;place-items:center}
+.sx-modal-close:hover{border-color:var(--cyan);color:var(--cyan)}
+.sx-modal h3{font-size:24px;margin-bottom:6px;color:#fff}
+.sx-modal .sub{color:var(--mute);font-size:14.5px;margin-bottom:20px}
+.sx-contact-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:rgba(5,15,38,.9);margin-bottom:11px}
+.sx-contact-row small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.sx-contact-row strong{font-size:16px;color:#fff;font-weight:600}
+.sx-contact-row a{color:var(--cyan);font-size:13px;font-weight:700;padding:6px 12px;border-radius:8px;border:1px solid rgba(34,211,255,.4);background:rgba(34,211,255,.1);white-space:nowrap}
+.sx-contact-row a:hover{background:rgba(34,211,255,.22)}
 </style>
 </head>
 <body>
 <a href="#main" style="position:absolute;left:-999px" onfocus="this.style.left='8px'" onblur="this.style.left='-999px'">Skip to content</a>
 <nav><div class="wrap">
   <a href="#top" class="brand"><img src="assets/logo.png" alt="">Sentinal<b>X</b></a>
-  <ul><li><a href="#platform">Platform</a></li><li><a href="#why">Why SentinalX</a></li><li><a href="#verify">SX-VERIFY</a></li><li><a href="#pricing">Pricing</a></li></ul>
-  <div style="display:flex;gap:10px;align-items:center"><a href="https://app.sentinalx.com" class="btn sec" style="padding:10px 18px;font-size:14px">Sign In</a><a href="#demo" class="btn pri" style="padding:10px 18px;font-size:14px">Book a Demo</a></div>
+  <ul><li><a href="#platform">Platform</a></li><li><a href="#why">Why SentinalX</a></li><li><a href="#verify">SX-VERIFY</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#demo" data-open-contact>Contact Us</a></li></ul>
+  <button type="button" class="btn pri" data-open-contact>Book a Demo</button>
 </div></nav>
 
 <main id="main">
@@ -257,7 +272,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;
   <div>
     <h1><span class="grad">Unified Endpoint, Human &amp; AI Action Security</span></h1>
     <p>Protect devices, guide employee decisions, govern AI agents and enforce every critical action from one quiet zero-trust platform.</p>
-    <div class="cta"><a href="https://app.sentinalx.com" class="btn pri">Launch SentinalX App</a><a href="#demo" class="btn sec">Book a Demo</a></div>
+    <div class="cta"><button type="button" class="btn pri" data-open-contact>Book a Demo</button><button type="button" class="btn sec" data-open-contact>Contact Us</button></div>
     <div class="tag"><b>Invisible Guardian</b><span>Silent Protection. Visible Confidence.</span></div>
   </div>
   <div class="logo-stage">
@@ -348,7 +363,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;
   <p style="color:var(--mute)">Simple flat pricing</p>
   <div class="big">$2.00 <small>USD / seat</small></div>
   <ul><li>Complete platform</li><li>Web, iOS, Android &amp; browser extension</li><li>No minimum seats</li><li>Pay securely via Razorpay</li></ul>
-  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a href="https://app.sentinalx.com" class="btn pri">Start Now ($2 / seat)</a><a href="#demo" class="btn sec">Book a Demo</a></div>
+  <button type="button" class="btn pri" data-open-contact>Book a Demo / Contact Us</button>
 </div></div></section>
 
 <section id="faq"><div class="wrap"><h2>Frequently asked questions</h2><div class="faq">
@@ -370,28 +385,69 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;
     <label>Work email<input type="email" name="email" required autocomplete="email"></label>
     <label>Company<input name="company" autocomplete="organization"></label>
     <label>Seats to protect<select name="seats"><option>1 to 50</option><option>51 to 500</option><option>501 to 5,000</option><option>5,000+</option></select></label>
-    <button class="btn pri" type="submit">Request Walkthrough</button>
-    <p id="demoMsg" style="display:none;color:#22d3ff;font-size:14px;margin-top:4px"></p>
+    <button class="btn pri" type="submit">Book a Demo</button>
   </form>
-  <script>
-    document.getElementById('demoForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      var fd = new FormData(e.target);
-      var subj = encodeURIComponent('SentinalX Demo Request — ' + (fd.get('company') || fd.get('name')));
-      var body = encodeURIComponent('Name: ' + fd.get('name') + '\nWork Email: ' + fd.get('email') + '\nCompany: ' + (fd.get('company') || '-') + '\nSeats: ' + fd.get('seats'));
-      var msg = document.getElementById('demoMsg');
-      msg.style.display = 'block';
-      msg.innerHTML = 'Opening your mail client for <strong>contact@sentinalx.com</strong> — or <a href="https://app.sentinalx.com" style="text-decoration:underline">launch SentinalX directly now</a>.';
-      window.location.href = 'mailto:contact@sentinalx.com?subject=' + subj + '&body=' + body;
-    });
-  </script>
 </div></section>
 
 </main>
 <footer><div class="wrap">
   <a href="#top" class="brand"><img src="assets/logo.png" alt="">Sentinal<b>X</b></a>
   <span>The Invisible Guardian for the AI-Driven Enterprise.</span>
-  <span style="display:flex;gap:18px;align-items:center"><a href="privacy.html" style="text-decoration:underline">Privacy Policy</a><a href="https://app.sentinalx.com" style="color:#22d3ff">App Console</a><span>© <script>document.write(new Date().getFullYear())</script> SentinalX</span></span>
+  <span style="display:flex;gap:18px;align-items:center"><a href="#contact" data-open-contact style="color:#22d3ff;font-weight:600">Contact Us</a><a href="privacy.html" style="text-decoration:underline">Privacy Policy</a><span>© <script>document.write(new Date().getFullYear())</script> SentinalX</span></span>
 </div></footer>
+
+<!-- Direct Contact Popup Modal -->
+<div id="sxContactModal" class="sx-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sxModalTitle">
+  <div class="sx-modal">
+    <button type="button" class="sx-modal-close" id="sxModalClose" aria-label="Close popup">×</button>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+      <img src="assets/logo.png" alt="SentinalX" width="36" height="36">
+      <span style="font:800 18px var(--head);font-style:italic">Sentinal<b style="color:var(--cyan)">X</b></span>
+    </div>
+    <h3 id="sxModalTitle">Connect With SentinalX</h3>
+    <p class="sub">Speak directly with our founder for demos, onboarding, or enterprise licensing ($2.00 USD / seat).</p>
+    <div class="sx-contact-row">
+      <div><small>Name</small><strong>Himanshu Kapil</strong></div>
+    </div>
+    <div class="sx-contact-row">
+      <div><small>Mobile</small><strong>9999191618</strong></div>
+      <a href="tel:+919999191618">Call Now</a>
+    </div>
+    <div class="sx-contact-row">
+      <div><small>Email</small><strong>connect@xubru.com</strong></div>
+      <a href="mailto:connect@xubru.com?subject=SentinalX%20Demo%20%26%20Inquiry">Email Now</a>
+    </div>
+  </div>
+</div>
+<script>
+(function() {
+  var modal = document.getElementById('sxContactModal');
+  var closeBtn = document.getElementById('sxModalClose');
+  function openContactModal(e) {
+    if (e) e.preventDefault();
+    modal.classList.add('open');
+  }
+  function closeContactModal() {
+    modal.classList.remove('open');
+  }
+  document.querySelectorAll('[data-open-contact]').forEach(function(el) {
+    el.addEventListener('click', openContactModal);
+  });
+  var demoForm = document.getElementById('demoForm');
+  if (demoForm) {
+    demoForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      openContactModal();
+    });
+  }
+  closeBtn.addEventListener('click', closeContactModal);
+  modal.addEventListener('click', function(e) {
+    if (e.target === modal) closeContactModal();
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeContactModal();
+  });
+})();
+</script>
 </body>
 </html>
