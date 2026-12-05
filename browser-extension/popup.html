@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>SentinalX Assistant X</title>
+    <style>
+      body { width: 320px; margin: 0; padding: 14px; background: #060B14; color: #E2E8F0; font-family: system-ui, sans-serif; }
+      h1 { font-size: 14px; margin: 0 0 8px; color: #22D3EE; }
+      input, textarea { width: 100%; box-sizing: border-box; background: #0F172A; border: 1px solid #334155; color: #fff; border-radius: 8px; padding: 8px; font-size: 12px; margin-bottom: 8px; }
+      button { width: 100%; background: #06B6D4; color: #04101C; border: none; border-radius: 8px; padding: 9px; font-weight: 700; cursor: pointer; font-size: 12px; }
+      #out { margin-top: 10px; font-size: 11px; background: #0B1324; border: 1px solid #1E293B; border-radius: 8px; padding: 8px; white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <h1>SentinalX • Assistant "X"</h1>
+    <input id="apiUrl" placeholder="Hostinger API URL (e.g. https://app.yourdomain.com)" value="http://localhost:3000" />
+    <textarea id="snippet" rows="4" placeholder="Paste suspicious email, link, or OAuth text..."></textarea>
+    <button id="checkBtn">Check with Local Privacy Guard</button>
+    <div id="out">Local redaction active: Passwords & OTPs are stripped before leaving your browser.</div>
+    <script src="popup.js"></script>
+  </body>
+</html>

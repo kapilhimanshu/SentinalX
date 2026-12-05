@@ -1,0 +1,52 @@
+;;;
+;;; SentinalX — Windows File-System Minifilter INF (WHQL / MVI Ready)
+;;;
+
+[Version]
+Signature   = "$Windows NT$"
+Class       = "ActivityMonitor"
+ClassGuid   = {b86dff51-a31e-4bac-b3cf-e8cfe75c9fc2}
+Provider    = %ManufacturerName%
+DriverVer   = 12/05/2026,3.0.0.0
+CatalogFile = SentinalXFilter.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 12
+SentinalX.DriverFiles = 12
+
+[DefaultInstall.NTamd64]
+OptionDesc = %ServiceDescription%
+CopyFiles  = SentinalX.DriverFiles
+
+[DefaultInstall.NTamd64.Services]
+AddService = %ServiceName%,,SentinalX.Service
+
+[SentinalX.Service]
+DisplayName      = %ServiceName%
+Description      = %ServiceDescription%
+ServiceBinary    = %12%\SentinalXFilter.sys
+Dependencies     = "FltMgr"
+ServiceType      = 2    ; SERVICE_FILE_SYSTEM_DRIVER
+StartType        = 0    ; SERVICE_BOOT_START (ELAM-compatible)
+ErrorControl     = 1    ; SERVICE_ERROR_NORMAL
+LoadOrderGroup   = "FSFilter Activity Monitor"
+AddReg           = SentinalX.AddRegistry
+
+[SentinalX.AddRegistry]
+HKR,"Parameters","SafeBypass",0x00010001,0
+HKR,"Instances","DefaultInstance",0x00000000,%DefaultInstance%
+HKR,"Instances\"%Instance1.Name%,"Altitude",0x00000000,%Instance1.Altitude%
+HKR,"Instances\"%Instance1.Name%,"Flags",0x00010001,%Instance1.Flags%
+
+[SentinalX.DriverFiles]
+SentinalXFilter.sys
+
+[Strings]
+ManufacturerName    = "SentinalX Security Inc."
+ServiceDescription  = "SentinalX Kernel Minifilter & Ransomware Guard"
+ServiceName         = "SentinalXFilter"
+DefaultInstance     = "SentinalXFilter Instance"
+Instance1.Name      = "SentinalXFilter Instance"
+Instance1.Altitude  = "328910"
+Instance1.Flags     = 0x0

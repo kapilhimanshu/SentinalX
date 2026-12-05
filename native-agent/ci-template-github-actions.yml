@@ -1,0 +1,39 @@
+name: SentinalX Full-Stack & Native Rust/ESF Agent CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-and-web-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+  rust-native-agent-linux:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: native-agent/sentinalx-agent
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test
+      - run: cargo build --release
+
+  macos-esf-swift-check:
+    runs-on: macos-14
+    defaults:
+      run:
+        working-directory: native-agent/macos-esf
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift build

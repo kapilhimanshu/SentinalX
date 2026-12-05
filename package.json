@@ -1,0 +1,49 @@
+{
+  "name": "sentinalx",
+  "version": "1.0.0",
+  "description": "SentinalX — Unified Endpoint, User (Assistant X), AI Agent & Action Security Platform with Razorpay Licensing ($2/license flat) for Web, iOS & Android",
+  "type": "module",
+  "main": "server/index.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c cyan,magenta \"node --watch server/index.js\" \"vite --config client/vite.config.js\"",
+    "dev:server": "node --watch server/index.js",
+    "dev:client": "vite --config client/vite.config.js",
+    "build": "vite build --config client/vite.config.js",
+    "start": "node server/index.js",
+    "test": "node --test tests/security-and-api.test.js",
+    "agent:sensor": "node endpoint-agent/sensor.js",
+    "agent:mcp-proxy": "node endpoint-agent/mcp-proxy.js",
+    "mobile:init:ios": "npx cap add ios",
+    "mobile:init:android": "npx cap add android",
+    "mobile:sync": "npm run build && npx cap sync"
+  },
+  "dependencies": {
+    "compression": "^1.7.5",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "ioredis": "^6.1.1",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.23.1",
+    "sql.js": "^1.12.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "@tailwindcss/vite": "^4.0.9",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^4.0.9",
+    "vite": "^6.1.1"
+  }
+}

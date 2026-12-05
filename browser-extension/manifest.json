@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "SentinalX — Assistant X Browser Companion",
+  "version": "1.0.0",
+  "description": "Silent Protection. Visible Confidence. Shadow AI warnings, local PII/OTP redaction, fake login checks & OAuth scope guidance.",
+  "permissions": ["activeTab", "storage"],
+  "icons": {
+    "48": "sentinalx-logo.png",
+    "128": "sentinalx-logo.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "sentinalx-logo.png",
+    "default_title": "SentinalX Assistant X"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

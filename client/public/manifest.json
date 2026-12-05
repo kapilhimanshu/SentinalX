@@ -1,0 +1,27 @@
+{
+  "name": "SentinalX — Invisible Guardian",
+  "short_name": "SentinalX",
+  "description": "Silent Protection. Visible Confidence. AI-powered endpoint, user, AI agent & action security.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070A12",
+  "theme_color": "#070A12",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/sentinalx-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "share_target": {
+    "action": "/?tab=assistant",
+    "method": "GET",
+    "params": {
+      "title": "shared_title",
+      "text": "shared_text",
+      "url": "shared_url"
+    }
+  }
+}

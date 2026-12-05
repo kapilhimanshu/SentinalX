@@ -1,0 +1,62 @@
+# SentinalX — Horizontally Scalable Enterprise Stack
+# PostgreSQL 16 (Multi-Tenant RLS) + ClickHouse (High-Volume EDR Telemetry) + Redis 7 (Streams/Cache) + SentinalX App + Nginx mTLS
+
+services:
+  sentinalx-api:
+    build: ../..
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - ../../.env
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DATABASE_URL=postgres://sentinalx:${POSTGRES_PASSWORD:-sentinalx_strong_pg_pass}@postgres:5432/sentinalx
+      - CLICKHOUSE_URL=http://clickhouse:8123
+      - REDIS_URL=redis://redis:6379
+      - KMS_PROVIDER=${KMS_PROVIDER:-LOCAL_VAULT}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      clickhouse:
+        condition: service_started
+      redis:
+        condition: service_started
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: sentinalx
+      POSTGRES_USER: sentinalx
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sentinalx_strong_pg_pass}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./postgres/001_sentinalx_enterprise.sql:/docker-entrypoint-initdb.d/001_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sentinalx -d sentinalx"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.8-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8123:8123"
+    volumes:
+      - ch_data:/var/lib/clickhouse
+      - ./clickhouse/001_telemetry_analytics.sql:/docker-entrypoint-initdb.d/001_telemetry.sql:ro
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    volumes:
+      - redis_data:/data
+
+volumes:
+  pg_data:
+  ch_data:
+  redis_data:

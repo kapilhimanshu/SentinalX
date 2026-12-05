@@ -1,0 +1,21 @@
+services:
+  sentinalx:
+    build: .
+    container_name: sentinalx-platform
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DB_PATH=/app/data/sentinalx.sqlite
+    volumes:
+      - sentinalx_data:/app/data
+    security_opt:
+      - no-new-privileges:true
+    read_only: false
+
+volumes:
+  sentinalx_data:

@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+:root {
+  --sx-indigo: #1A1464;
+  --sx-electric-blue: #0066FF;
+  --sx-neon-cyan: #00F0FF;
+  --sx-graphite: #070A12;
+  --sx-surface: #0D1220;
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--sx-graphite);
+    color: #E6EDF8;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+  }
+}
+
+/* Invisible Guardian — Graphite Black + Deep Indigo + Electric Blue + Neon Cyan */
+.sx-card {
+  background: linear-gradient(165deg, rgba(16, 22, 42, 0.90) 0%, rgba(7, 10, 18, 0.96) 100%);
+  border: 1px solid rgba(0, 102, 255, 0.24);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.38);
+}
+
+.sx-card-glow {
+  background: linear-gradient(165deg, rgba(26, 20, 100, 0.36) 0%, rgba(11, 16, 32, 0.96) 55%, rgba(7, 10, 18, 0.98) 100%);
+  border: 1px solid rgba(0, 240, 255, 0.36);
+  box-shadow:
+    0 0 0 1px rgba(0, 102, 255, 0.16),
+    0 14px 44px rgba(0, 102, 255, 0.15),
+    0 0 28px rgba(0, 240, 255, 0.08);
+}
+
+.sx-grid-bg {
+  background-color: var(--sx-graphite);
+  background-image:
+    radial-gradient(ellipse 65% 45% at 50% -8%, rgba(0, 102, 255, 0.24), transparent 62%),
+    radial-gradient(circle at 14% 18%, rgba(26, 20, 100, 0.42), transparent 44%),
+    radial-gradient(circle at 86% 12%, rgba(0, 240, 255, 0.14), transparent 38%),
+    linear-gradient(rgba(0, 240, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 102, 255, 0.032) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 38px 38px, 38px 38px;
+}
+
+.sx-btn-primary {
+  background: linear-gradient(90deg, #0066FF 0%, #00D4FF 100%);
+  color: #050811;
+  box-shadow: 0 0 22px rgba(0, 180, 255, 0.28);
+}
+.sx-btn-primary:hover {
+  background: linear-gradient(90deg, #1A78FF 0%, #00F0FF 100%);
+  box-shadow: 0 0 28px rgba(0, 240, 255, 0.38);
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #070A12;
+}
+::-webkit-scrollbar-thumb {
+  background: #1A2444;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0066FF;
+}
