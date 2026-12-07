@@ -1,5 +1,5 @@
-const CACHE_NAME = 'sentinalx-pwa-v2';
-const PRECACHE = ['/', '/manifest.json', '/icon.svg'];
+const CACHE_NAME = 'sentinalx-pwa-v3';
+const PRECACHE = ['/', '/manifest.json', '/sentinalx-logo.png', '/favicon.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE)));

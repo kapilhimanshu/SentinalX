@@ -13,6 +13,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { apiFetch } from '../lib/api.js';
+import EdrXdrWorkbench from '../components/EdrXdrWorkbench.jsx';
 
 export default function DevicesEDRPage() {
   const [devices, setDevices] = useState([]);
@@ -340,6 +341,9 @@ SENTINALX_API_URL=${window.location.origin} SENTINALX_MTLS_IDENTITY=/etc/sentina
           );
         })}
       </div>
+
+      {/* Deep EDR/XDR Protection, Isolation, Threat Hunting & Correlation Suite (Staff Only; User Matrix Unchanged) */}
+      <EdrXdrWorkbench onDevicesChanged={load} />
     </div>
   );
 }

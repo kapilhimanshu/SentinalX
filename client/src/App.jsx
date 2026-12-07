@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from './context/AuthContext.jsx';
 import { apiFetch } from './lib/api.js';
+import SentinalXLogo from './components/SentinalXLogo.jsx';
 import LandingAuthPage from './pages/LandingAuthPage.jsx';
 import CommandCenter from './pages/CommandCenter.jsx';
 import AssistantXPage from './pages/AssistantXPage.jsx';
@@ -87,9 +88,7 @@ export default function App() {
     return (
       <div className="min-h-screen bg-[#060B14] flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-500/40 flex items-center justify-center animate-pulse">
-            <Shield className="w-6 h-6 text-cyan-400" />
-          </div>
+          <SentinalXLogo size={64} sparkle rounded="rounded-2xl" />
           <span className="text-xs font-mono text-slate-400">Initializing SentinalX Zero-Trust Session...</span>
         </div>
       </div>
@@ -175,11 +174,7 @@ export default function App() {
       {/* Desktop Sidebar — Invisible Guardian */}
       <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-[#070A12]/96 border-r border-[#0066FF]/25 backdrop-blur-xl z-30">
         <div className="h-16 px-4 flex items-center gap-3 border-b border-[#0066FF]/20">
-          <img
-            src="/sentinalx-logo.png"
-            alt="SentinalX"
-            className="w-10 h-10 rounded-xl bg-white/95 p-0.5 object-contain shadow-[0_0_16px_rgba(0,240,255,0.3)]"
-          />
+          <SentinalXLogo size={40} sparkle rounded="rounded-xl" />
           <div>
             <div className="font-extrabold text-white tracking-tight leading-none text-base">
               Sentinal<span className="text-[#00F0FF]">X</span>
@@ -240,7 +235,7 @@ export default function App() {
       {/* Mobile Top Header (iOS / Android Handsets) */}
       <header className="lg:hidden sticky top-0 z-30 h-14 px-4 bg-[#070A12]/96 border-b border-[#0066FF]/25 backdrop-blur-md flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <img src="/sentinalx-logo.png" alt="SentinalX" className="w-7 h-7 rounded-lg bg-white/95 p-0.5 object-contain" />
+          <SentinalXLogo size={30} sparkle rounded="rounded-lg" />
           <span className="font-extrabold text-white text-sm">Sentinal<span className="text-[#00F0FF]">X</span></span>
           <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#1A1464]/70 text-[#00F0FF] border border-[#00F0FF]/30">{user.role}</span>
         </div>

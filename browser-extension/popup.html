@@ -4,15 +4,24 @@
     <meta charset="utf-8" />
     <title>SentinalX Assistant X</title>
     <style>
-      body { width: 320px; margin: 0; padding: 14px; background: #060B14; color: #E2E8F0; font-family: system-ui, sans-serif; }
-      h1 { font-size: 14px; margin: 0 0 8px; color: #22D3EE; }
+      body { width: 330px; margin: 0; padding: 14px; background: #070A12; color: #E2E8F0; font-family: system-ui, sans-serif; }
+      .brand-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+      .brand-row img { width: 34px; height: 34px; border-radius: 9px; background: #ffffff; padding: 2px; border: 1px solid rgba(0,240,255,0.6); object-fit: contain; }
+      h1 { font-size: 14px; margin: 0; color: #ffffff; }
+      .sub { font-size: 10px; color: #00F0FF; letter-spacing: 0.04em; }
       input, textarea { width: 100%; box-sizing: border-box; background: #0F172A; border: 1px solid #334155; color: #fff; border-radius: 8px; padding: 8px; font-size: 12px; margin-bottom: 8px; }
-      button { width: 100%; background: #06B6D4; color: #04101C; border: none; border-radius: 8px; padding: 9px; font-weight: 700; cursor: pointer; font-size: 12px; }
+      button { width: 100%; background: linear-gradient(90deg, #0066FF, #00F0FF); color: #04101C; border: none; border-radius: 8px; padding: 9px; font-weight: 800; cursor: pointer; font-size: 12px; }
       #out { margin-top: 10px; font-size: 11px; background: #0B1324; border: 1px solid #1E293B; border-radius: 8px; padding: 8px; white-space: pre-wrap; }
     </style>
   </head>
   <body>
-    <h1>SentinalX • Assistant "X"</h1>
+    <div class="brand-row">
+      <img src="sentinalx-logo.png" alt="SentinalX Logo" />
+      <div>
+        <h1>Sentinal<span style="color:#00F0FF">X</span> • Assistant "X"</h1>
+        <div class="sub">Invisible Guardian • Local Privacy Guard</div>
+      </div>
+    </div>
     <input id="apiUrl" placeholder="Hostinger API URL (e.g. https://app.yourdomain.com)" value="http://localhost:3000" />
     <textarea id="snippet" rows="4" placeholder="Paste suspicious email, link, or OAuth text..."></textarea>
     <button id="checkBtn">Check with Local Privacy Guard</button>

@@ -11,6 +11,7 @@ import {
   Plus,
 } from 'lucide-react';
 import { apiFetch } from '../lib/api.js';
+import EnterpriseLaunchPanel from '../components/EnterpriseLaunchPanel.jsx';
 
 export default function FutureLabPage() {
   const [graph, setGraph] = useState(null);
@@ -495,6 +496,9 @@ export default function FutureLabPage() {
           </div>
         </div>
       )}
+
+      {/* Enterprise Scale, Deployment Maturity & 12-Point Launch Readiness Scorecard */}
+      <EnterpriseLaunchPanel />
     </div>
   );
 }

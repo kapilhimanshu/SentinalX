@@ -328,6 +328,99 @@ export function applySchema(db) {
       updated_at TEXT NOT NULL
     );
 
+    CREATE TABLE IF NOT EXISTS quarantine_items (
+      id TEXT PRIMARY KEY,
+      org_id TEXT NOT NULL,
+      device_id TEXT,
+      hostname TEXT NOT NULL,
+      file_path TEXT NOT NULL,
+      file_name TEXT NOT NULL,
+      sha256 TEXT NOT NULL,
+      threat_family TEXT NOT NULL,
+      detection_engine TEXT NOT NULL,
+      mitre_id TEXT,
+      entropy_score REAL NOT NULL DEFAULT 0.0,
+      status TEXT NOT NULL DEFAULT 'QUARANTINED',
+      action_by TEXT,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS ransomware_snapshots (
+      id TEXT PRIMARY KEY,
+      org_id TEXT NOT NULL,
+      device_id TEXT,
+      hostname TEXT NOT NULL,
+      incident_ref TEXT NOT NULL,
+      process_name TEXT NOT NULL,
+      pid INTEGER NOT NULL DEFAULT 0,
+      canary_triggered INTEGER NOT NULL DEFAULT 0,
+      vss_tamper_blocked INTEGER NOT NULL DEFAULT 0,
+      entropy_score REAL NOT NULL DEFAULT 0.0,
+      files_protected_json TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'CONTAINED_RECOVERABLE',
+      restored_by TEXT,
+      restored_at TEXT,
+      created_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS xdr_telemetry (
+      id TEXT PRIMARY KEY,
+      org_id TEXT NOT NULL,
+      domain TEXT NOT NULL,
+      hostname TEXT,
+      actor_email TEXT,
+      process_name TEXT,
+      parent_process TEXT,
+      command_line TEXT,
+      ioc_sha256 TEXT,
+      remote_ip TEXT,
+      mitre_id TEXT,
+      severity TEXT NOT NULL DEFAULT 'MEDIUM',
+      risk_score INTEGER NOT NULL DEFAULT 50,
+      correlation_key TEXT,
+      summary TEXT NOT NULL,
+      raw_json TEXT NOT NULL,
+      created_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS xdr_incidents (
+      id TEXT PRIMARY KEY,
+      org_id TEXT NOT NULL,
+      title TEXT NOT NULL,
+      severity TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'OPEN',
+      risk_score INTEGER NOT NULL DEFAULT 80,
+      root_entity TEXT NOT NULL,
+      domains_json TEXT NOT NULL,
+      mitre_chain_json TEXT NOT NULL,
+      affected_hosts_json TEXT NOT NULL,
+      affected_agents_json TEXT NOT NULL,
+      event_ids_json TEXT NOT NULL,
+      summary TEXT NOT NULL,
+      containment_receipt_json TEXT,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS deployment_tokens (
+      id TEXT PRIMARY KEY,
+      org_id TEXT NOT NULL,
+      label TEXT NOT NULL,
+      os_target TEXT NOT NULL,
+      rollout_channel TEXT NOT NULL DEFAULT 'MDM_SILENT',
+      ring_name TEXT NOT NULL DEFAULT 'Ring 0 — Canary Lab',
+      token_hash TEXT NOT NULL UNIQUE,
+      token_prefix TEXT NOT NULL,
+      ed25519_sig TEXT NOT NULL,
+      max_uses INTEGER NOT NULL DEFAULT 500,
+      used_count INTEGER NOT NULL DEFAULT 0,
+      revoked INTEGER NOT NULL DEFAULT 0,
+      created_by TEXT NOT NULL,
+      expires_at TEXT NOT NULL,
+      created_at TEXT NOT NULL
+    );
+
     CREATE INDEX IF NOT EXISTS idx_audit_org_seq ON audit_logs(org_id, seq);
     CREATE INDEX IF NOT EXISTS idx_actions_org_created ON action_events(org_id, created_at);
     CREATE INDEX IF NOT EXISTS idx_devices_org ON devices(org_id);
@@ -337,6 +430,10 @@ export function applySchema(db) {
     CREATE INDEX IF NOT EXISTS idx_invites_org ON user_invites(org_id);
     CREATE INDEX IF NOT EXISTS idx_notif_org_created ON notifications(org_id, created_at);
     CREATE INDEX IF NOT EXISTS idx_triggers_org ON trigger_rules(org_id);
+    CREATE INDEX IF NOT EXISTS idx_quarantine_org ON quarantine_items(org_id, created_at);
+    CREATE INDEX IF NOT EXISTS idx_xdr_tel_org ON xdr_telemetry(org_id, created_at);
+    CREATE INDEX IF NOT EXISTS idx_xdr_inc_org ON xdr_incidents(org_id, updated_at);
+    CREATE INDEX IF NOT EXISTS idx_deploy_tok_org ON deployment_tokens(org_id);
   `);
 
   // Safe idempotent column migrations for existing databases
@@ -345,4 +442,8 @@ export function applySchema(db) {
   safeAddColumn(db, 'users', 'must_change_password INTEGER NOT NULL DEFAULT 0');
   safeAddColumn(db, 'users', 'invited_by TEXT');
   safeAddColumn(db, 'users', 'last_login TEXT');
+  safeAddColumn(db, 'devices', "isolation_mode TEXT NOT NULL DEFAULT 'NONE'");
+  safeAddColumn(db, 'devices', "isolation_allowlist_json TEXT NOT NULL DEFAULT '[]'");
+  safeAddColumn(db, 'devices', 'isolation_expires_at TEXT');
+  safeAddColumn(db, 'devices', 'canary_files_armed INTEGER NOT NULL DEFAULT 3');
 }

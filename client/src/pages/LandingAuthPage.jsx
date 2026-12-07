@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { apiFetch } from '../lib/api.js';
+import SentinalXLogo from '../components/SentinalXLogo.jsx';
 
 export default function LandingAuthPage() {
   const { login, register, acceptInvite } = useAuth();
@@ -103,11 +104,7 @@ export default function LandingAuthPage() {
       <header className="border-b border-[#0066FF]/25 bg-[#070A12]/90 backdrop-blur-md sticky top-0 z-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <img
-              src="/sentinalx-logo.png"
-              alt="SentinalX Logo"
-              className="w-10 h-10 rounded-xl bg-white/95 p-0.5 object-contain shadow-[0_0_18px_rgba(0,240,255,0.35)]"
-            />
+            <SentinalXLogo size={42} sparkle rounded="rounded-xl" />
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-extrabold tracking-tight text-lg text-white">Sentinal<span className="text-[#00F0FF]">X</span></span>

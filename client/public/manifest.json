@@ -9,10 +9,15 @@
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "/sentinalx-logo.png",
+      "src": "/sentinalx-logo.png?v=orange3",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.png?v=orange3",
+      "sizes": "64x64",
+      "type": "image/png"
     }
   ],
   "share_target": {

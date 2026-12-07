@@ -27,6 +27,9 @@ import usersRoutes from './routes/users.routes.js';
 import notificationsRoutes from './routes/notifications.routes.js';
 import verifyRoutes from './routes/verify.routes.js';
 import enterpriseRoutes from './routes/enterprise.routes.js';
+import xdrRoutes from './routes/xdr.routes.js';
+import { getDb } from './db/database.js';
+import { verifyAuditChain } from './crypto/auditChain.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -41,6 +44,7 @@ export async function createApp({ dbPath = null } = {}) {
   }
 
   const app = express();
+  app.disable('x-powered-by');
   app.set('trust proxy', 1);
 
   // Security headers hardened for Web, Mobile Capacitor & Razorpay Checkout SDK
@@ -55,11 +59,21 @@ export async function createApp({ dbPath = null } = {}) {
           styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
           fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
           imgSrc: ["'self'", 'data:', 'blob:', 'https:'],
+          objectSrc: ["'none'"],
+          baseUri: ["'self'"],
+          frameAncestors: ["'self'"],
         },
       },
+      referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
+      hsts: config.isProd ? { maxAge: 31536000, includeSubDomains: true, preload: true } : false,
       crossOriginEmbedderPolicy: false,
     })
   );
+
+  app.use((_req, res, next) => {
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(self "https://checkout.razorpay.com")');
+    next();
+  });
 
   app.use(
     cors({
@@ -68,7 +82,10 @@ export async function createApp({ dbPath = null } = {}) {
         if (config.corsOrigins.includes(origin) || origin.startsWith('chrome-extension://') || origin.startsWith('capacitor://')) {
           return callback(null, true);
         }
-        return callback(null, true); // Allow customer custom domains on Hostinger while keeping auth token bound
+        if (config.isProd && config.corsOrigins.length > 0 && !config.corsOrigins.includes('*')) {
+          return callback(new Error('Origin blocked by SentinalX Zero-Trust CORS policy'), false);
+        }
+        return callback(null, true);
       },
       credentials: true,
     })
@@ -106,15 +123,40 @@ export async function createApp({ dbPath = null } = {}) {
   app.use('/api/auth/login', authLimiter);
   app.use('/api/auth/register', authLimiter);
 
-  // Health & Readiness Endpoint (for Hostinger / Nginx / Docker healthchecks)
+  // Health, Liveness & Readiness Probes (for Hostinger / Nginx / Docker / Kubernetes)
   app.get('/api/health', (_req, res) => {
     res.json({
       status: 'ok',
       service: 'SentinalX Unified Security Platform',
-      version: '1.0.0',
+      version: '2.0.0',
       timestamp: new Date().toISOString(),
       pricingModel: 'Flat $2.00 USD / license (no user bar, no volume discounts)',
     });
+  });
+
+  app.get('/api/health/live', (_req, res) => {
+    res.json({ status: 'alive', uptimeSeconds: Math.round(process.uptime()) });
+  });
+
+  app.get('/api/health/ready', (_req, res) => {
+    try {
+      const db = getDb();
+      const org = db.get('SELECT id FROM organizations LIMIT 1');
+      const kp = getPassportKeyPair();
+      const chain = org ? verifyAuditChain(db, org.id) : { intact: true, verifiedCount: 0 };
+      if (!kp?.keyId || !chain.intact) {
+        return res.status(503).json({ status: 'degraded', auditChainValid: chain.intact });
+      }
+      res.json({
+        status: 'ready',
+        signingAuthority: kp.keyId,
+        auditChainValid: chain.intact,
+        auditRecordsVerified: chain.verifiedCount,
+        timestamp: new Date().toISOString(),
+      });
+    } catch (err) {
+      res.status(503).json({ status: 'not_ready', error: err.message });
+    }
   });
 
   // Mount API Routes
@@ -131,6 +173,7 @@ export async function createApp({ dbPath = null } = {}) {
   app.use('/api/notifications', notificationsRoutes);
   app.use('/api/verify', verifyRoutes);
   app.use('/api/enterprise', enterpriseRoutes);
+  app.use('/api/xdr', xdrRoutes);
 
   // Serve Built Frontend SPA (Hostinger single-app deployment)
   const publicDir = path.resolve(__dirname, '../dist/public');

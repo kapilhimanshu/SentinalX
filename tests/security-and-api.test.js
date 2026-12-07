@@ -513,6 +513,147 @@ test('Client Admin User/License Assignment, Hidden Billing RBAC, Threat Triggers
     assert.equal(soc2.mitreCoverage.length, 6);
     assert.equal(soc2.auditorSignature.algorithm, 'Ed25519');
     assert.ok(soc2.auditorSignature.signature.length > 40);
+
+    // 14. Area 1: Malware Prevention (YARA + Entropy + Quarantine), Behavioral MITRE Detection & Ransomware Rollback
+    const malScan = await fetch(`${baseUrl}/api/xdr/malware/scan`, {
+      method: 'POST',
+      headers: superHeaders,
+      body: JSON.stringify({
+        hostname: 'FIN-WS-042',
+        fileName: 'eicar_drop.ps1',
+        filePath: 'C:\\Temp\\eicar_drop.ps1',
+        content: 'X5O!P%@AP[4\\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*',
+        signatureStatus: 'UNSIGNED',
+      }),
+    }).then((r) => r.json());
+    assert.equal(malScan.verdict, 'BLOCKED_QUARANTINED');
+    assert.ok(malScan.quarantineRecord?.id);
+
+    const cleanScan = await fetch(`${baseUrl}/api/xdr/malware/scan`, {
+      method: 'POST',
+      headers: superHeaders,
+      body: JSON.stringify({
+        hostname: 'FIN-WS-042',
+        fileName: 'signed_app.exe',
+        content: 'Clean verified build metadata v2.0',
+        signatureStatus: 'SIGNED_TRUSTED',
+      }),
+    }).then((r) => r.json());
+    assert.equal(cleanScan.verdict, 'CLEAN_ALLOWED');
+
+    const beh = await fetch(`${baseUrl}/api/xdr/behavior/analyze`, {
+      method: 'POST',
+      headers: superHeaders,
+      body: JSON.stringify({
+        hostname: 'FIN-WS-042',
+        parentProcess: 'cmd.exe',
+        processName: 'procdump.exe',
+        commandLine: 'procdump.exe -ma lsass.exe C:\\Temp\\dump.dmp',
+        memoryFlags: ['LSASS_READ_VM'],
+      }),
+    }).then((r) => r.json());
+    assert.ok(beh.riskScore >= 90);
+    assert.equal(beh.severity, 'CRITICAL');
+    assert.equal(beh.matchedRules[0].mitreId, 'T1003.001');
+
+    const rw = await fetch(`${baseUrl}/api/xdr/ransomware/evaluate`, {
+      method: 'POST',
+      headers: superHeaders,
+      body: JSON.stringify({
+        hostname: 'FIN-WS-042',
+        processName: 'akira_enc.exe',
+        pid: 9314,
+        canaryTouched: true,
+        vssTamperAttempted: true,
+        entropyScore: 7.93,
+        filesModifiedPerSec: 16,
+      }),
+    }).then((r) => r.json());
+    assert.equal(rw.blocked, true);
+    assert.ok(rw.snapshot?.id);
+
+    const rollback = await fetch(`${baseUrl}/api/xdr/ransomware/rollback/${rw.snapshot.id}`, {
+      method: 'POST',
+      headers: superHeaders,
+    }).then((r) => r.json());
+    assert.equal(rollback.restored, true);
+    assert.equal(rollback.signedReceipt.algorithm, 'Ed25519');
+
+    // 15. Area 2: Granular Multi-Mode Isolation, Threat Hunting, Bulk IOC Sweep & XDR Coordinated Containment
+    const xdrOverview = await fetch(`${baseUrl}/api/xdr/overview`, { headers: superHeaders }).then((r) => r.json());
+    assert.ok(xdrOverview.devices.length >= 1);
+    const devTarget = xdrOverview.devices[0];
+
+    const isoRes = await fetch(`${baseUrl}/api/xdr/isolation/${devTarget.id}`, {
+      method: 'POST',
+      headers: superHeaders,
+      body: JSON.stringify({ mode: 'SELECTIVE_CONTAINMENT', allowlistCidrs: ['10.255.0.0/24'], durationMinutes: 90 }),
+    }).then((r) => r.json());
+    assert.equal(isoRes.mode, 'SELECTIVE_CONTAINMENT');
+    assert.equal(isoRes.signedCommand.algorithm, 'Ed25519');
+
+    const huntRes = await fetch(`${baseUrl}/api/xdr/hunt/query`, {
+      method: 'POST',
+      headers: superHeaders,
+      body: JSON.stringify({ packId: 'hunt_credential_dump' }),
+    }).then((r) => r.json());
+    assert.ok(huntRes.totalHits >= 1);
+
+    const sweepRes = await fetch(`${baseUrl}/api/xdr/hunt/ioc-sweep`, {
+      method: 'POST',
+      headers: superHeaders,
+      body: JSON.stringify({ iocs: ['procdump.exe', '185.220.101.42'] }),
+    }).then((r) => r.json());
+    assert.ok(sweepRes.matchedCount >= 1);
+
+    assert.ok(xdrOverview.incidents.length >= 1);
+    const incContain = await fetch(`${baseUrl}/api/xdr/incidents/${xdrOverview.incidents[0].id}/contain`, {
+      method: 'POST',
+      headers: superHeaders,
+    }).then((r) => r.json());
+    assert.equal(incContain.contained, true);
+    assert.equal(incContain.incident.status, 'CONTAINED');
+
+    // 16. Area 3: Enterprise Scalability Benchmark, Signed MDM Deployment Tokens, Health Ready & 100% Launch Readiness + RBAC Enforcement
+    const scaleRes = await fetch(`${baseUrl}/api/enterprise/scale-metrics`, { headers: superHeaders }).then((r) => r.json());
+    assert.equal(scaleRes.fleet.policySlaTargetMs, 100);
+
+    const benchRes = await fetch(`${baseUrl}/api/enterprise/benchmark`, {
+      method: 'POST',
+      headers: superHeaders,
+      body: JSON.stringify({ iterations: 300 }),
+    }).then((r) => r.json());
+    assert.equal(benchRes.slaPassed, true);
+    assert.ok(benchRes.p99Ms < 100);
+
+    const tokRes = await fetch(`${baseUrl}/api/enterprise/deployment/tokens`, {
+      method: 'POST',
+      headers: superHeaders,
+      body: JSON.stringify({ label: 'Intune Fleet Test', osTarget: 'WINDOWS_INTUNE' }),
+    }).then((r) => r.json());
+    assert.ok(tokRes.token.tokenPlain.startsWith('sxenr_'));
+    assert.ok(tokRes.rolloutCommands.windowsIntuneGpo.includes(tokRes.token.tokenPlain));
+
+    const readyProbe = await fetch(`${baseUrl}/api/health/ready`).then((r) => r.json());
+    assert.equal(readyProbe.status, 'ready');
+    assert.equal(readyProbe.auditChainValid, true);
+
+    const launchScore = await fetch(`${baseUrl}/api/enterprise/launch-readiness`, { headers: superHeaders }).then((r) => r.json());
+    assert.equal(launchScore.launchReady, true);
+    assert.equal(launchScore.scorePct, 100);
+
+    // RBAC Check: Standard USER account must remain strictly blocked from /api/xdr and /api/enterprise (User Matrix untouched)
+    const userLogin = await fetch(`${baseUrl}/api/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'priya.sharma@sentinalx.io', password: 'User@2026!' }),
+    }).then((r) => r.json());
+    if (userLogin.accessToken) {
+      const deniedXdr = await fetch(`${baseUrl}/api/xdr/overview`, {
+        headers: { Authorization: `Bearer ${userLogin.accessToken}` },
+      });
+      assert.equal(deniedXdr.status, 403);
+    }
   } finally {
     server.close();
   }
