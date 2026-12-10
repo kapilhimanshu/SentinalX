@@ -397,8 +397,13 @@ details{border:1px solid var(--line);border-radius:12px;background:var(--card);m
 summary{cursor:pointer;padding:18px 0;font:700 18px var(--head);font-style:italic}
 details p{color:var(--mute);padding-bottom:18px}
 details[open]{border-color:var(--cyan)}
-footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mute);font-size:15px}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;align-items:center}
+footer{border-top:1px solid var(--line);padding:34px 0 28px;color:var(--mute);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:center}
+.footer-center{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px}
+.footer-parent{font-weight:600;color:var(--text);font-size:14.5px}
+.footer-tag{color:var(--mute);font-size:14px}
+.footer-links{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.footer-legal{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-size:12.5px;line-height:1.55;color:var(--mute);opacity:.92}
 
 /* Modals (Contact & Razorpay Checkout) */
 .sx-modal-backdrop{position:fixed;inset:0;z-index:100;background:rgba(3,8,22,.82);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
@@ -479,7 +484,8 @@ main,section{overflow-x:clip}
   details{padding:0 16px}
   summary{font-size:16px;padding:15px 0}
   footer .wrap{flex-direction:column;text-align:center;justify-content:center}
-  footer .wrap > span{justify-content:center;flex-wrap:wrap}
+  footer .wrap > span,.footer-links{justify-content:center;flex-wrap:wrap;gap:12px}
+  .footer-legal{font-size:12px;margin-top:18px;padding-top:14px}
   .sx-modal-backdrop{padding:12px}
   .sx-modal{padding:22px 18px;max-height:92vh;overflow-y:auto}
   .sx-modal h3{font-size:21px}
@@ -834,7 +840,7 @@ main,section{overflow-x:clip}
     <details><summary data-i18n="faq4Q">How does SX-VERIFY stop deepfake CEO fraud?</summary><p data-i18n="faq4A">For high-risk requests such as urgent wire transfers, SX-VERIFY sends a one-tap verification request to the real executive’s authenticated SentinalX app. The executive signs a 5-minute Ed25519 trust code bound to the exact amount, or flags the request as impersonation, which halts the employee and alerts security leadership.</p></details>
     <details><summary data-i18n="faq5Q">How does the SentinalX AI Agent Firewall work?</summary><p data-i18n="faq5A">Each AI agent receives a cryptographically signed, revocable Ed25519 Digital Passport that defines its owner, approved model and task scope. Before a tool call runs through the MCP proxy or API gateway, a deterministic policy engine checks identity, scope, device trust, data sensitivity and destination in under 100 milliseconds, and returns ALLOW, DENY, RESTRICT or REQUIRE_APPROVAL.</p></details>
     <details><summary data-i18n="faq6Q">Which platforms does SentinalX support?</summary><p data-i18n="faq6A">SentinalX supports Web, iOS, Android, macOS, Windows and Linux, plus a Manifest V3 browser extension for Chrome, Edge and Brave.</p></details>
-    <details><summary data-i18n="faq7Q">Does SentinalX also protect our GitHub repositories?</summary><p data-i18n="faq7A">Yes. SentinalX GitHub Security catches leaked passwords and API keys locally before code is pushed, checks Pull Requests and GitHub Actions workflows in under 100 ms, keeps AI coding bots inside approved limits, and asks for 1-tap SX-VERIFY sign-off on sensitive releases. It is all included in the flat $2.00 USD license.</p></details>
+    <details><summary data-i18n="faq7Q">Does SentinalX also protect our GitHub repositories?</summary><p data-i18n="faq7A">Yes. SentinalX code protection for GitHub catches leaked passwords and API keys locally before code is pushed, checks Pull Requests and GitHub Actions workflows in under 100 ms, keeps AI coding bots inside approved limits, and asks for 1-tap SX-VERIFY sign-off on sensitive releases. It is all included in the flat $2.00 USD license.</p></details>
   </div>
 </div></section>
 
@@ -853,15 +859,23 @@ main,section{overflow-x:clip}
 </div></section>
 </main>
 
-<footer><div class="wrap">
-  <a href="#top" class="brand"><img src="assets/logo-official.png" alt="SentinalX logo" class="brand-mark"><span class="brand-word">Sentinal<b>X</b></span></a>
-  <span data-i18n="footerTag">The Invisible Guardian for the AI-Driven Enterprise.</span>
-  <span style="display:flex;gap:18px;align-items:center">
-    <a href="#contact" data-open-contact style="color:var(--cyan);font-weight:600" data-i18n="btnContactUs">Contact Us</a>
-    <a href="privacy.html" style="text-decoration:underline" data-i18n="footerPrivacy">Privacy Policy</a>
-    <span>© <span id="sxYear">2026</span> SentinalX</span>
-  </span>
-</div></footer>
+<footer>
+  <div class="wrap">
+    <a href="#top" class="brand"><img src="assets/logo-official.png" alt="SentinalX logo" class="brand-mark"><span class="brand-word">Sentinal<b>X</b></span></a>
+    <div class="footer-center">
+      <span class="footer-parent" data-i18n="footerParent">A product of Xubru Technologies Pvt. Ltd.</span>
+      <span class="footer-tag" data-i18n="footerTag">The Invisible Guardian for the AI-Driven Enterprise.</span>
+    </div>
+    <span class="footer-links">
+      <a href="#contact" data-open-contact style="color:var(--cyan);font-weight:600" data-i18n="btnContactUs">Contact Us</a>
+      <a href="privacy.html" style="text-decoration:underline" data-i18n="footerPrivacy">Privacy Policy</a>
+      <span>© <span id="sxYear">2026</span> Xubru Technologies Pvt. Ltd.</span>
+    </span>
+  </div>
+  <div class="wrap">
+    <p class="footer-legal" data-i18n="footerLegal">All billing, payments, and invoicing for SentinalX are processed by Xubru Technologies Pvt. Ltd. GitHub is a trademark of GitHub, Inc. SentinalX is an independent platform and is not affiliated with or endorsed by GitHub, Inc.</p>
+  </div>
+</footer>
 
 <!-- Direct Contact Popup Modal (Read-only details, no Call/Email buttons) -->
 <div id="sxContactModal" class="sx-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sxModalTitle">
@@ -928,12 +942,12 @@ main,section{overflow-x:clip}
       </div>
       <button type="submit" class="btn pay" style="width:100%;text-align:center" data-i18n="pSubmit">Proceed to Razorpay Payment</button>
       <div id="sxPayStatus" class="sx-pay-status" role="status"></div>
-      <p class="sx-pay-note" data-i18n="pFootNote">Secured by Razorpay Payment Gateway • Deployment initiated within 24 hours.</p>
+      <p class="sx-pay-note" data-i18n="pFootNote">Secured by Razorpay Payment Gateway • Billed &amp; invoiced by Xubru Technologies Pvt. Ltd. • Deployment within 24 hours.</p>
     </form>
   </div>
 </div>
 
-<script src="assets/i18n.js?v=20261210-feed"></script>
+<script src="assets/i18n.js?v=20261210-xubru"></script>
 <script src="https://checkout.razorpay.com/v1/checkout.js" async></script>
 <script>
 // Configure your live Razorpay Payment Page URL OR Razorpay Key ID below:
@@ -1142,7 +1156,7 @@ window.SENTINALX_RAZORPAY = {
         key: cfg.keyId,
         amount: amountSubunits,
         currency: cfg.currency || 'USD',
-        name: 'SentinalX',
+        name: 'Xubru Technologies Pvt. Ltd. (SentinalX)',
         description: qty + ' SentinalX License(s) ($2.00 USD / license)',
         image: 'https://sentinalx.com/assets/logo-official.png',
         prefill: { name: name, email: email, contact: phone },
