@@ -154,8 +154,8 @@
   --how-card-bg:linear-gradient(160deg,rgba(12,30,74,.9),rgba(5,15,38,.92));
   --how-cta-bg:linear-gradient(135deg,rgba(0,102,255,.16),rgba(34,211,255,.12));
   --price-bg:linear-gradient(135deg,rgba(34,211,255,.18),rgba(47,107,255,.2));
-  --threat-bg:linear-gradient(135deg,rgba(255,77,94,.14),rgba(10,26,61,.88));
-  --threat-border:rgba(255,77,94,.48);--threat-text:#ffd2d7;
+  --threat-bg:linear-gradient(160deg,rgba(16,30,68,.92) 0%,rgba(10,20,48,.88) 100%);
+  --threat-border:rgba(34,211,255,.24);--threat-text:#e8f1ff;
   --case-bg:rgba(255,77,94,.05);--case-title:#ffc2c8;
   --grad:linear-gradient(90deg,#ffffff,#22d3ff);
   --head:'Exo 2',system-ui,sans-serif;--body:'Figtree',system-ui,sans-serif;
@@ -168,8 +168,8 @@ html[data-theme="light"]{
   --how-card-bg:linear-gradient(160deg,#ffffff,#f4f8ff);
   --how-cta-bg:linear-gradient(135deg,rgba(0,102,255,.09),rgba(0,180,255,.12));
   --price-bg:linear-gradient(135deg,#ffffff,#eaf3ff);
-  --threat-bg:linear-gradient(135deg,#fff1f2,#ffe4e6);
-  --threat-border:rgba(220,38,38,.36);--threat-text:#991b1b;
+  --threat-bg:linear-gradient(160deg,#ffffff 0%,#f5f9ff 100%);
+  --threat-border:rgba(0,102,255,.16);--threat-text:#0b1736;
   --case-bg:#fff5f6;--case-title:#b91c1c;
   --grad:linear-gradient(90deg,#0b1736,#0052d4,#0094d9);
 }
@@ -179,6 +179,8 @@ body{background:var(--bg);color:var(--text);font:400 17px/1.6 var(--body);overfl
 body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 500px at 75% -5%,rgba(47,107,255,.32),transparent 70%),radial-gradient(700px 500px at 0% 40%,rgba(34,211,255,.10),transparent 70%);pointer-events:none}
 html[data-theme="light"] body:before{background:radial-gradient(900px 520px at 80% -8%,rgba(0,102,255,.11),transparent 65%),radial-gradient(700px 520px at 0% 40%,rgba(0,194,255,.10),transparent 65%)}
 a{color:inherit;text-decoration:none}
+.skip-link{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link:focus{position:fixed;top:8px;left:8px;width:auto;height:auto;margin:0;padding:8px 14px;overflow:visible;clip:auto;z-index:200;background:var(--card);color:var(--text);border:1px solid var(--cyan);border-radius:8px}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
 h1,h2,h3{font-family:var(--head);font-style:italic;font-weight:800;line-height:1.12}
@@ -263,11 +265,25 @@ html[data-theme="light"] .emblem-frame{border-color:rgba(0,102,255,.45);box-shad
 .emblem-stage{position:relative;width:100%;height:100%}
 .emblem-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 8px 18px rgba(10,26,61,.22))}
 .shield-sparkle-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.threat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:540px}
-.threat-card{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:10px;border:1px solid var(--threat-border);background:var(--threat-bg);font-size:12px;color:var(--threat-text);box-shadow:0 4px 14px rgba(0,0,0,.18)}
-.threat-card b{font-size:9.5px;font-family:var(--head);letter-spacing:.05em;color:var(--cyan);background:rgba(34,211,255,.14);border:1px solid rgba(34,211,255,.45);padding:2px 6px;border-radius:999px;flex-shrink:0}
-html[data-theme="light"] .threat-card b{background:rgba(0,102,255,.1);border-color:rgba(0,102,255,.35)}
-@media(max-width:560px){.threat-grid{grid-template-columns:1fr}}
+.threat-feed{width:100%;max-width:560px;display:flex;flex-direction:column;gap:10px}
+.live-feed-label{display:inline-flex;align-items:center;justify-content:center;gap:8px;align-self:center;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font:700 10.5px/1 var(--head);letter-spacing:.11em;text-transform:uppercase;color:var(--mute);box-shadow:0 4px 12px rgba(11,23,54,.05)}
+html[dir="rtl"] .live-feed-label{letter-spacing:0;text-transform:none;font-size:12px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.22);flex-shrink:0;animation:sxLivePulse 2.2s ease-in-out infinite}
+@keyframes sxLivePulse{0%,100%{transform:scale(1);box-shadow:0 0 0 3px rgba(16,185,129,.22)}50%{transform:scale(1.15);box-shadow:0 0 0 6px rgba(16,185,129,.08)}}
+.threat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.threat-card{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:12px;border:1px solid var(--threat-border);background:var(--threat-bg);color:var(--threat-text);box-shadow:0 6px 18px rgba(0,0,0,.24);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+html[data-theme="light"] .threat-card{box-shadow:0 6px 18px rgba(11,23,54,.06)}
+.threat-card:hover{transform:translateY(-2px);border-color:rgba(16,185,129,.45)}
+.threat-left{display:flex;align-items:center;gap:8px;min-width:0}
+.threat-ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;background:rgba(255,77,94,.14);border:1px solid rgba(255,77,94,.34);color:#ff6b7a}
+html[data-theme="light"] .threat-ic{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.24);color:#dc2626}
+.threat-ic svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.threat-name{font-size:12.5px;font-weight:500;line-height:1.25;overflow-wrap:break-word}
+.blocked-pill{display:inline-flex;align-items:center;gap:4px;font:700 9.5px/1 var(--head);letter-spacing:.05em;color:#34d399;background:rgba(16,185,129,.15);border:1px solid rgba(52,211,153,.4);padding:4px 8px;border-radius:999px;flex-shrink:0;white-space:nowrap}
+html[data-theme="light"] .blocked-pill{color:#047857;background:rgba(16,185,129,.11);border-color:rgba(16,185,129,.34)}
+html[dir="rtl"] .blocked-pill{letter-spacing:0;font-size:10.5px}
+.blocked-pill svg{width:10.5px;height:10.5px;stroke:currentColor;fill:none;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+@media(max-width:560px){.threat-grid{grid-template-columns:1fr;gap:8px}.threat-card{padding:10px 12px}}
 
 /* Stat Strip */
 .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:38px}
@@ -478,7 +494,7 @@ main,section{overflow-x:clip}
 </style>
 </head>
 <body>
-<a href="#main" style="position:absolute;left:-999px" onfocus="this.style.left='8px'" onblur="this.style.left='-999px'">Skip to content</a>
+<a href="#main" class="skip-link">Skip to content</a>
 
 <nav><div class="wrap">
   <a href="#top" class="brand">
@@ -626,11 +642,26 @@ main,section{overflow-x:clip}
         </svg>
       </div>
     </div>
-    <div class="threat-grid" aria-label="Real-time threats intercepted by SentinalX">
-      <div class="threat-card"><span data-i18n="threat1">⚠ Spoofed CEO request</span><b data-i18n="blocked">BLOCKED</b></div>
-      <div class="threat-card"><span data-i18n="threat2">⚠ Rogue AI agent</span><b data-i18n="blocked">BLOCKED</b></div>
-      <div class="threat-card"><span data-i18n="threat3">⚠ Excessive OAuth grant</span><b data-i18n="blocked">BLOCKED</b></div>
-      <div class="threat-card"><span data-i18n="threat4">⚠ Ransomware burst</span><b data-i18n="blocked">BLOCKED</b></div>
+    <div class="threat-feed" aria-label="Real-time threats intercepted by SentinalX">
+      <div class="live-feed-label"><span class="live-dot" aria-hidden="true"></span><span data-i18n="liveFeed">LIVE PROTECTION FEED</span></div>
+      <div class="threat-grid">
+        <div class="threat-card">
+          <span class="threat-left"><span class="threat-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><span class="threat-name" data-i18n="threat1">Spoofed CEO request</span></span>
+          <b class="blocked-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="blocked">BLOCKED</span></b>
+        </div>
+        <div class="threat-card">
+          <span class="threat-left"><span class="threat-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><span class="threat-name" data-i18n="threat2">Rogue AI agent</span></span>
+          <b class="blocked-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="blocked">BLOCKED</span></b>
+        </div>
+        <div class="threat-card">
+          <span class="threat-left"><span class="threat-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><span class="threat-name" data-i18n="threat3">Leaked GitHub secret</span></span>
+          <b class="blocked-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="blocked">BLOCKED</span></b>
+        </div>
+        <div class="threat-card">
+          <span class="threat-left"><span class="threat-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><span class="threat-name" data-i18n="threat4">Ransomware burst</span></span>
+          <b class="blocked-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="blocked">BLOCKED</span></b>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -902,7 +933,7 @@ main,section{overflow-x:clip}
   </div>
 </div>
 
-<script src="assets/i18n.js?v=20261210-human"></script>
+<script src="assets/i18n.js?v=20261210-feed"></script>
 <script src="https://checkout.razorpay.com/v1/checkout.js" async></script>
 <script>
 // Configure your live Razorpay Payment Page URL OR Razorpay Key ID below:
