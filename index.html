@@ -252,12 +252,19 @@ html[dir="rtl"] .strip div{border-right:0;border-left:1px solid var(--line)}html
 .strip span{color:var(--mute);font-size:15px}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.strip{grid-template-columns:1fr 1fr}.strip div:nth-child(2){border-right:0;border-left:0}.strip div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 
+/* Plain-English Spotlight Banner */
+.plain-section{padding:36px 0 12px}
+.plain-box{border:1px solid rgba(34,211,255,.5);border-radius:20px;padding:30px 32px;background:var(--how-cta-bg);box-shadow:0 12px 38px rgba(0,102,255,.12);position:relative;overflow:hidden}
+html[data-theme="light"] .plain-box{background:linear-gradient(135deg,#ffffff,#eef6ff);border-color:rgba(0,102,255,.32);box-shadow:0 12px 34px rgba(11,23,54,.08)}
+.plain-box h2{font-size:clamp(22px,2.7vw,30px);margin:8px 0 12px}
+.plain-box p{color:var(--text2);font-size:16.5px;line-height:1.72;max-width:98ch}
+
 /* Problem & Pillars */
 .problem{background:linear-gradient(180deg,transparent,rgba(255,77,94,.05),transparent)}
 .cases{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
 .case{border:1px solid rgba(255,77,94,.35);border-radius:12px;padding:22px;background:var(--case-bg)}
 .case h3{font-size:19px;margin-bottom:8px;color:var(--case-title)}.case p{color:var(--mute);font-size:15.5px}
-.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:38px}
+.pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:38px}
 .pillar{padding:30px 26px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(160deg,var(--card),var(--card2));transform:skewX(-1.5deg);box-shadow:0 8px 26px rgba(11,23,54,.06)}
 .pillar>*{transform:skewX(1.5deg)}
 .pillar .ic{font-size:30px;margin-bottom:10px}
@@ -517,6 +524,14 @@ html[dir="rtl"] .sx-modal-close{right:auto;left:14px}
   <div><strong data-i18n="stat4Val">6 platforms</strong><span data-i18n="stat4Sub">one license covers all</span></div>
 </div></div></header>
 
+<section class="plain-section" id="overview-plain"><div class="wrap">
+  <div class="plain-box">
+    <div class="how-badge" data-i18n="plainBadge">SentinalX in Plain English</div>
+    <h2><span class="grad" data-i18n="plainTitle">One quiet security guard for your devices, people, AI tools, and GitHub code.</span></h2>
+    <p data-i18n="plainBody">SentinalX is an all-in-one digital security guard built to protect your company’s devices, employees, AI tools, and GitHub source code from one simple platform—for a flat $2.00 USD per license with no minimums. It quietly defends laptops, phones, and servers against viruses and ransomware with one-click lock and file recovery; guides employees in plain language through Assistant “X” while keeping personal activity private; verifies urgent executive requests in seconds with SX-VERIFY to stop deepfake CEO scams; sets strict boundaries around AI agents; and guards your GitHub repositories against leaked passwords, unsafe releases, and rogue coding bots—all backed by tamper-proof compliance logs.</p>
+  </div>
+</div></section>
+
 <section class="problem"><div class="wrap">
   <h2 data-i18n="probTitle">Breaches no longer need malware.</h2>
   <p class="lead" data-i18n="probLead">Antivirus watches the laptop. Attackers now work through the person and the AI agent sitting on it.</p>
@@ -537,6 +552,8 @@ html[dir="rtl"] .sx-modal-close{right:auto;left:14px}
       <ul><li data-i18n="pil2B1">Assistant “X” stays silent until risk appears</li><li data-i18n="pil2B2">Spoofed senders, OAuth consent, OTP scams</li><li data-i18n="pil2B3">SX-VERIFY stops CEO fraud</li></ul></div>
     <div class="pillar"><div class="ic">🤖</div><h3 data-i18n="pil3Title">Control the AI Agent</h3><p data-i18n="pil3Sub">Govern, restrict and audit agent behavior with zero-trust controls.</p>
       <ul><li data-i18n="pil3B1">Ed25519 Digital Passports with kill switch</li><li data-i18n="pil3B2">MCP proxy and deterministic action firewall</li><li data-i18n="pil3B3">AI-BOM and memory integrity</li></ul></div>
+    <div class="pillar"><div class="ic">🛡️</div><h3 data-i18n="pil4Title">Protect Your Code (GitHub)</h3><p data-i18n="pil4Sub">Guard source repositories, developer tokens, and AI coding bots from one place.</p>
+      <ul><li data-i18n="pil4B1">Local pre-push guard blocks leaked passwords &amp; API keys</li><li data-i18n="pil4B2">PR &amp; GitHub Actions checks plus AI bot Digital Passports</li><li data-i18n="pil4B3">1-tap SX-VERIFY sign-off for sensitive production releases</li></ul></div>
   </div>
   <div class="plats" id="plat" aria-label="Supported platforms"><span data-i18n="osWeb">Web</span><span data-i18n="osExt">Browser Extension</span><span>iOS</span><span>Android</span><span>macOS</span><span>Windows</span><span>Linux</span></div>
 </div></section>
@@ -617,6 +634,7 @@ html[dir="rtl"] .sx-modal-close{right:auto;left:14px}
     <tr><td data-i18n="cmpR3K">Human decision assistant</td><td data-i18n="cmpR3O">Not included</td><td class="us" data-i18n="cmpR3U">Assistant “X”</td></tr>
     <tr><td data-i18n="cmpR4K">AI agent firewall (MCP)</td><td data-i18n="cmpR4O">Not included</td><td class="us" data-i18n="cmpR4U">Included</td></tr>
     <tr><td data-i18n="cmpR5K">Anti-deepfake wire verification</td><td data-i18n="cmpR5O">Not included</td><td class="us" data-i18n="cmpR5U">SX-VERIFY</td></tr>
+    <tr><td data-i18n="cmpR6K">GitHub &amp; code security (secrets + AI bots)</td><td data-i18n="cmpR6O">$49/user add-on</td><td class="us" data-i18n="cmpR6U">Included in $2.00</td></tr>
   </table></div>
   <div class="ready">
     <span data-i18n="rdy1">Zero-trust policy core</span>
@@ -635,6 +653,7 @@ html[dir="rtl"] .sx-modal-close{right:auto;left:14px}
     <li data-i18n="prcB2">Web, iOS, Android &amp; browser extension</li>
     <li data-i18n="prcB3">No minimum seats</li>
     <li data-i18n="prcB4">Pay securely via Razorpay</li>
+    <li data-i18n="prcB5">GitHub &amp; code security included</li>
   </ul>
   <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
     <button type="button" class="btn pay" data-open-pay data-i18n="btnPayRazorpay">Pay Now via Razorpay</button>
@@ -651,6 +670,7 @@ html[dir="rtl"] .sx-modal-close{right:auto;left:14px}
     <details><summary data-i18n="faq4Q">How does SX-VERIFY stop deepfake CEO fraud?</summary><p data-i18n="faq4A">For high-risk requests such as urgent wire transfers, SX-VERIFY sends a one-tap verification request to the real executive’s authenticated SentinalX app. The executive signs a 5-minute Ed25519 trust code bound to the exact amount, or flags the request as impersonation, which halts the employee and alerts security leadership.</p></details>
     <details><summary data-i18n="faq5Q">How does the SentinalX AI Agent Firewall work?</summary><p data-i18n="faq5A">Each AI agent receives a cryptographically signed, revocable Ed25519 Digital Passport that defines its owner, approved model and task scope. Before a tool call runs through the MCP proxy or API gateway, a deterministic policy engine checks identity, scope, device trust, data sensitivity and destination in under 100 milliseconds, and returns ALLOW, DENY, RESTRICT or REQUIRE_APPROVAL.</p></details>
     <details><summary data-i18n="faq6Q">Which platforms does SentinalX support?</summary><p data-i18n="faq6A">SentinalX supports Web, iOS, Android, macOS, Windows and Linux, plus a Manifest V3 browser extension for Chrome, Edge and Brave.</p></details>
+    <details><summary data-i18n="faq7Q">Does SentinalX also protect our GitHub repositories?</summary><p data-i18n="faq7A">Yes. SentinalX GitHub Security blocks leaked passwords and API keys locally before code is pushed, scans Pull Requests and GitHub Actions workflows in under 100 ms, governs AI coding bots with Digital Passports, and requires 1-tap SX-VERIFY sign-off for sensitive releases—all included in the flat $2.00 USD license.</p></details>
   </div>
 </div></section>
 
@@ -749,7 +769,7 @@ html[dir="rtl"] .sx-modal-close{right:auto;left:14px}
   </div>
 </div>
 
-<script src="assets/i18n.js?v=20261205-12"></script>
+<script src="assets/i18n.js?v=20261210-gh"></script>
 <script src="https://checkout.razorpay.com/v1/checkout.js" async></script>
 <script>
 // Configure your live Razorpay Payment Page URL OR Razorpay Key ID below:

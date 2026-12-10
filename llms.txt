@@ -28,3 +28,6 @@ SentinalX covers four layers that legacy tools split across products: device pro
 
 ## Optional
 - [Overview infographic](https://sentinalx.com/assets/infographic.png)
+
+## GitHub & Code Security (Included in $2.00 USD / license)
+SentinalX includes Code-to-Endpoint GitHub Security: local pre-push secret prevention, <100 ms Pull Request & GitHub Actions supply-chain checks, Ed25519 Digital Passports for AI coding bots, 1-tap SX-VERIFY release approvals, and laptop-to-repo XDR containment.
