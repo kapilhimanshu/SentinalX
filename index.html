@@ -214,12 +214,37 @@ nav ul{display:flex;gap:16px;list-style:none;color:var(--mute);font-weight:500;f
 nav ul a:hover{color:var(--text)}
 .nav-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .nav-actions .btn{padding:9px 14px;font-size:14px}
-.sx-ctrl-select{height:38px;padding:0 10px!important;line-height:36px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--text);font:600 13px var(--body);cursor:pointer;max-width:142px}
+.sx-ctrl-select{height:38px;padding:0 10px!important;line-height:normal;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--text);font:600 13px var(--body);cursor:pointer;max-width:142px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sx-ctrl-select:hover,.sx-ctrl-select:focus{border-color:var(--cyan);outline:none}
 .sx-theme-btn{height:38px;padding:0 11px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--text);font:600 13px var(--body);cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;transition:.2s}
 .sx-theme-btn:hover{border-color:var(--cyan);color:var(--cyan)}
-@media(max-width:1120px){nav ul{display:none}}
-@media(max-width:640px){.nav-actions .btn.sec{display:none}.sx-theme-btn span{display:none}.sx-ctrl-select{max-width:96px}}
+.sx-menu-btn{display:none;height:38px;width:38px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:20px;line-height:1;cursor:pointer;align-items:center;justify-content:center;flex-shrink:0}
+.sx-menu-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.sx-mobile-drawer{display:none;border-top:1px solid var(--line);background:var(--nav-bg);backdrop-filter:blur(14px);padding:14px 20px 18px}
+.sx-mobile-drawer.open{display:block}
+.sx-mobile-links{display:grid;gap:8px;margin-bottom:12px}
+.sx-mobile-links a{padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px;color:var(--text);display:block}
+.sx-mobile-links a:hover{border-color:var(--cyan);color:var(--cyan)}
+.sx-mobile-cta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sx-mobile-cta .btn{width:100%;padding:11px 12px;font-size:14px}
+@media(max-width:1120px){nav ul{display:none}.sx-menu-btn{display:inline-flex}}
+@media(min-width:1121px){.sx-mobile-drawer.open{display:none}}
+@media(max-width:640px){
+  .wrap{padding:0 16px}
+  nav .wrap{height:62px;gap:8px}
+  .brand{font-size:18px;gap:8px}
+  .brand-mark-wrap,.brand-mark{width:34px;height:34px;border-radius:9px}
+  .nav-actions{gap:6px}
+  .nav-actions .btn.sec{display:none}
+  .nav-actions .btn.pay{padding:8px 11px;font-size:12.5px}
+  .sx-theme-btn{height:36px;padding:0 9px}
+  .sx-theme-btn span{display:none}
+  .sx-ctrl-select{height:36px;line-height:normal;padding:0 8px!important;font-size:12.5px;max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sx-menu-btn{height:36px;width:36px;font-size:18px}
+}
+@media(max-width:520px){
+  .nav-actions .btn.pay{display:none}
+}
 
 /* Hero */
 .hero{padding:64px 0 40px}
@@ -380,6 +405,64 @@ html[dir="rtl"] .sx-modal-close{right:auto;left:14px}
 .sx-pay-note{font-size:12.5px;color:var(--mute);margin-top:10px;text-align:center}
 .sx-pay-status{display:none;padding:14px;border-radius:12px;border:1px solid rgba(34,211,255,.5);background:rgba(34,211,255,.1);color:var(--text);font-size:14px;line-height:1.5;margin-top:12px}
 .sx-pay-status.show{display:block}
+
+/* Full Cross-Device Responsive Polish (Tablet 768px & Smartphone 360px-640px) */
+main,section{overflow-x:clip}
+.tag{flex-wrap:wrap;row-gap:2px}
+.scroll{-webkit-overflow-scrolling:touch}
+@media(max-width:900px){
+  section{padding:64px 0}
+  .split,.demo{gap:32px}
+}
+@media(max-width:768px){
+  .pillar,.pillar>*{transform:none}
+  .emblem-frame{width:min(300px,78vw);padding:18px;border-radius:26px}
+  .emblem-frame:before{inset:-10px;border-radius:34px}
+}
+@media(max-width:640px){
+  body{font-size:15.5px}
+  section{padding:52px 0}
+  .hero{padding:34px 0 28px}
+  .hero .wrap{gap:28px}
+  .hero h1{font-size:clamp(30px,8.2vw,42px);margin-bottom:14px}
+  .hero p{font-size:16px;margin-bottom:20px}
+  .hero .cta{gap:10px}
+  .hero .cta .btn{flex:1 1 calc(50% - 10px);min-width:130px;padding:11px 14px;font-size:14.5px}
+  .tag b{font-size:17px}
+  .tag span{font-size:14px}
+  .strip div{padding:14px 14px}
+  .strip strong{font-size:20px}
+  .strip span{font-size:13.5px}
+  .plain-section{padding:24px 0 8px}
+  .plain-box{padding:22px 18px;border-radius:16px}
+  .plain-box p{font-size:15px}
+  .pillar{padding:22px 18px}
+  .pillar h3{font-size:20px}
+  .usp,.case,.how-step{padding:20px 18px}
+  .how-cta{padding:20px 18px}
+  .how-cta-copy strong{font-size:18px}
+  .how-cta-actions{width:100%}
+  .how-cta-actions .btn{width:100%}
+  th,td{padding:11px 12px;font-size:14px}
+  .price{padding:28px 18px;border-radius:16px}
+  .price .big{font-size:clamp(46px,12vw,64px)}
+  .price li,.ready span{font-size:13.5px;padding:9px 14px;width:100%}
+  .plats span{font-size:13.5px;padding:8px 14px}
+  form{padding:20px 16px}
+  details{padding:0 16px}
+  summary{font-size:16px;padding:15px 0}
+  footer .wrap{flex-direction:column;text-align:center;justify-content:center}
+  footer .wrap > span{justify-content:center;flex-wrap:wrap}
+  .sx-modal-backdrop{padding:12px}
+  .sx-modal{padding:22px 18px;max-height:92vh;overflow-y:auto}
+  .sx-modal h3{font-size:21px}
+  .sx-qty-row{flex-wrap:wrap;gap:10px}
+  .sx-total-line strong{font-size:22px}
+}
+@media(max-width:380px){
+  .sx-mobile-cta{grid-template-columns:1fr}
+  .threat-card{font-size:11.5px;padding:8px 10px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -433,6 +516,20 @@ html[dir="rtl"] .sx-modal-close{right:auto;left:14px}
     </button>
     <button type="button" class="btn pay" data-open-pay data-i18n="btnPayNow">Pay Now</button>
     <button type="button" class="btn sec" data-open-contact data-i18n="btnBookDemo">Book a Demo</button>
+    <button type="button" id="sxMenuBtn" class="sx-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="sxMobileDrawer">☰</button>
+  </div>
+</div>
+<div id="sxMobileDrawer" class="sx-mobile-drawer" aria-label="Mobile navigation">
+  <div class="sx-mobile-links">
+    <a href="#platform" data-mobile-link data-i18n="navPlatform">Platform</a>
+    <a href="#how-it-works" data-mobile-link data-i18n="navHow">How It Works</a>
+    <a href="#verify" data-mobile-link data-i18n="navVerify">SX-VERIFY</a>
+    <a href="#pricing" data-mobile-link data-i18n="navPricing">Pricing</a>
+    <a href="#demo" data-mobile-link data-open-contact data-i18n="navContact">Contact Us</a>
+  </div>
+  <div class="sx-mobile-cta">
+    <button type="button" class="btn pay" data-mobile-link data-open-pay data-i18n="btnPayNow">Pay Now</button>
+    <button type="button" class="btn sec" data-mobile-link data-open-contact data-i18n="btnBookDemo">Book a Demo</button>
   </div>
 </div></nav>
 
@@ -796,6 +893,28 @@ window.SENTINALX_RAZORPAY = {
   var currentLang = 'en';
   var dict = window.SENTINALX_I18N || {};
 
+  // 0. Responsive Mobile Navigation Drawer
+  var menuBtn = document.getElementById('sxMenuBtn');
+  var mobileDrawer = document.getElementById('sxMobileDrawer');
+  function closeMobileDrawer() {
+    if (!mobileDrawer) return;
+    mobileDrawer.classList.remove('open');
+    if (menuBtn) {
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    }
+  }
+  if (menuBtn && mobileDrawer) {
+    menuBtn.addEventListener('click', function() {
+      var isOpen = mobileDrawer.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      menuBtn.textContent = isOpen ? '×' : '☰';
+    });
+    document.querySelectorAll('[data-mobile-link]').forEach(function(el) {
+      el.addEventListener('click', closeMobileDrawer);
+    });
+  }
+
   // 1. Dark / Light Mode Toggle
   var themeBtn = document.getElementById('sxThemeToggle');
   var themeIcon = document.getElementById('sxThemeIcon');
@@ -991,6 +1110,7 @@ window.SENTINALX_RAZORPAY = {
 
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
+      closeMobileDrawer();
       closeContactModal();
       closePayModal();
     }
