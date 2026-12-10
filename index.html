@@ -321,11 +321,20 @@ td:first-child{color:var(--mute)}
 .scroll{overflow-x:auto}
 .price{border:1px solid var(--cyan);border-radius:20px;padding:44px;text-align:center;background:var(--price-bg);box-shadow:0 0 60px rgba(34,211,255,.2)}
 .price .big{font:800 clamp(56px,9vw,90px)/1 var(--head);font-style:italic}.price .big small{font-size:.28em;color:var(--mute);font-weight:500}
-.price ul{list-style:none;display:flex;gap:10px 26px;flex-wrap:wrap;justify-content:center;margin:20px 0 28px;color:var(--text2);padding:0}
-.price li:before{content:"✓ ";color:var(--cyan)}
-.plats,.ready{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.plats span,.ready span{padding:10px 20px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-weight:500}
+.price ul{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:12px 16px;max-width:880px;margin:24px auto 30px;color:var(--text2);padding:0}
+.price li{grid-column:span 2;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:14.5px;font-weight:500}
+html[data-theme="light"] .price li{background:#ffffff;box-shadow:0 3px 10px rgba(11,23,54,.05)}
+.price li:nth-child(4){grid-column:2 / span 2}
+.price li:nth-child(5){grid-column:4 / span 2}
+.price li:before{content:"✓";color:var(--cyan);font-weight:800}
+.plats{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+.plats span{padding:10px 20px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-weight:500}
+.ready{display:grid;grid-template-columns:repeat(6,1fr);gap:12px 16px;margin-top:28px}
+.ready span{grid-column:span 2;text-align:center;padding:11px 18px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-weight:500;box-shadow:0 4px 14px rgba(11,23,54,.05)}
+.ready span:nth-child(4){grid-column:2 / span 2}
+.ready span:nth-child(5){grid-column:4 / span 2}
 .ready span:before{content:"🛡 "}
+@media(max-width:820px){.ready,.price ul{display:flex;flex-wrap:wrap;justify-content:center}.ready span,.price li{grid-column:auto}}
 
 /* Form, FAQ & Footer */
 .demo{display:grid;grid-template-columns:1fr 1fr;gap:50px}
