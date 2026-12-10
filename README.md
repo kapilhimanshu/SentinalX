@@ -1,4 +1,4 @@
-# # SentinalX – Unified Cybersecurity & AI Security Platform
+# # SentinalX - Unified Cybersecurity & AI Security Platform
 
 **Enterprise-grade cybersecurity. One intelligent platform. $2 USD per license. No minimums.**
 **Unified endpoint, user decision, AI agent, and action security platform for Web, iOS, Android, Linux, macOS, and Windows.**
